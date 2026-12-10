@@ -116,6 +116,40 @@ CONFIGS: dict[str, dict] = {
     },
 }
 
+# Ablation #7: rerank the top RERANK_DEPTH of a base pool with a cross-encoder.
+# Depth 20 was fixed before any run. #6's pool holds a gold chunk in its top 20 for 97% of
+# dev queries (99% at 50), and the cross-encoder costs ~1.5 s per pair on a laptop CPU.
+RERANKER = {"model": "BAAI/bge-reranker-v2-m3", "max_length": 512}
+RERANK_DEPTH = 20
+
+
+def _rerank(name: str, description: str, base: str, query: str = "raw") -> dict:
+    extra = {"translator": TRANSLATOR} if query == "translated" else {}
+    return {
+        "name": name,
+        "description": description,
+        "retriever": "rerank",
+        "base": CONFIGS[base],
+        "reranker": RERANKER,
+        "query": query,
+        **extra,
+        "depth": RERANK_DEPTH,
+        "k": 100,
+    }
+
+
+CONFIGS["multiquery_fusion_rerank"] = _rerank(
+    "multiquery_fusion_rerank",
+    "Ablation #7: #6 + bge-reranker-v2-m3 on the original query (top 20)",
+    "multiquery_fusion",
+)
+CONFIGS["multiquery_fusion_rerank_translated"] = _rerank(
+    "multiquery_fusion_rerank_translated",
+    "#7a: #6 + bge-reranker-v2-m3 on the translated query (top 20)",
+    "multiquery_fusion",
+    query="translated",
+)
+
 
 def build_retriever(config: dict, root: Path):
     from musaid.retrieval.bm25 import load_chunks
@@ -181,7 +215,29 @@ def run_config(config: dict, queries, root: Path) -> tuple[dict, float, float, d
 
     A fusion config runs each route (its own retriever and query text) and fuses them by
     RRF. Query seconds add up over routes, as if they ran one after another.
+    A rerank config runs its base config, then rescores the base's top `depth` with a
+    cross-encoder; its seconds add the reranker's compute time.
     """
+    if config["retriever"] == "rerank":
+        from musaid.retrieval.bm25 import load_chunks
+        from musaid.retrieval.rerank import CrossEncoderReranker
+
+        base, seconds, index_seconds, translation = run_config(
+            {**config["base"], "k": config["k"]}, queries, root
+        )
+        texts, t = query_texts(config, queries, root)
+        rr = CrossEncoderReranker(
+            load_chunks(root),
+            model_name=config["reranker"]["model"],
+            max_length=config["reranker"]["max_length"],
+            cache_dir=root / "data" / "cache",
+        )
+        ranked, rerank_seconds = rr.rerank(texts, [base[q.qid] for q in queries], config["depth"])
+        print(f"reranker: {rr.pairs_scored} pairs scored, {rr.pairs_cached} from cache, "
+              f"{1000 * rerank_seconds / max(len(queries), 1):.0f} ms/query")  # fmt: skip
+        rankings = {q.qid: r for q, r in zip(queries, ranked, strict=True)}
+        return rankings, seconds + rerank_seconds, index_seconds, translation or t
+
     if config["retriever"] != "fusion":
         texts, translation = query_texts(config, queries, root)
         retriever, index_seconds = timed(build_retriever, config, root)

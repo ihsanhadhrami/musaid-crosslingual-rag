@@ -90,3 +90,32 @@ def test_rrf_uses_ranks_not_scores():
     down = rrf([bm25, dense], k=60, weights=[0.1, 1.0])
     order = list(down)
     assert order.index("b") == 0 and order.index("a") > order.index("c")
+
+
+def test_rerank_reorders_only_the_head_and_keeps_the_tail():
+    from musaid.retrieval.rerank import rerank_order
+
+    base = {"a": 0.9, "b": 0.8, "c": 0.7, "d": 0.6}
+    out = rerank_order(base, {"a": -1.0, "b": 2.0, "c": 0.5}, depth=3)
+    assert list(sorted(out, key=lambda d: -out[d])) == ["b", "c", "a", "d"]
+
+
+def test_reranker_caches_pair_scores_without_loading_a_model(tmp_path):
+    from musaid.retrieval.rerank import CrossEncoderReranker
+
+    chunks = [{"chunk_id": "x", "text": "refund policy"}, {"chunk_id": "y", "text": "card fees"}]
+    calls = []
+
+    def fake(pairs):
+        calls.append(pairs)
+        return [1.0 if "card" in p[1] else 0.0 for p in pairs]
+
+    rr = CrossEncoderReranker(chunks, cache_dir=tmp_path)
+    rr._predict = fake
+    (ranked,), _ = rr.rerank(["بطاقة card"], [{"x": 0.9, "y": 0.1}], depth=2)
+    assert max(ranked, key=ranked.get) == "y" and len(calls) == 1
+
+    again = CrossEncoderReranker(chunks, cache_dir=tmp_path)
+    again._predict = fake
+    again.rerank(["بطاقة card"], [{"x": 0.9, "y": 0.1}], depth=2)
+    assert len(calls) == 1 and again.pairs_cached == 2
