@@ -87,3 +87,6 @@ def test_rrf_uses_ranks_not_scores():
     assert list(fused) == ["b", "c", "a", "d"]  # b: ranks 2+1, c: 3+2, a: 1, d: 3
     assert abs(fused["b"] - (1 / 62 + 1 / 61)) < 1e-12
     assert len(rrf([bm25, dense], k=60, depth=2)) == 2
+    down = rrf([bm25, dense], k=60, weights=[0.1, 1.0])
+    order = list(down)
+    assert order.index("b") == 0 and order.index("a") > order.index("c")

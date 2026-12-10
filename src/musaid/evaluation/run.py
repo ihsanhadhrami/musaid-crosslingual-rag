@@ -79,6 +79,41 @@ CONFIGS: dict[str, dict] = {
         "rrf_k": 60,
         "k": 100,
     },
+    "multiquery_fusion": {
+        "name": "multiquery_fusion",
+        "description": "Ablation #6: dense(original) + BM25(translated) + dense(translated), RRF",
+        "retriever": "fusion",
+        "routes": [
+            {**BGE_M3, "query": "raw"},
+            {**BM25, "query": "translated", "translator": TRANSLATOR},
+            {**BGE_M3, "query": "translated", "translator": TRANSLATOR},
+        ],
+        "rrf_k": 60,
+        "k": 100,
+    },
+    "multiquery_fusion_no_bm25": {
+        "name": "multiquery_fusion_no_bm25",
+        "description": "#6a: dense(original) + dense(translated), RRF (BM25 route dropped)",
+        "retriever": "fusion",
+        "routes": [
+            {**BGE_M3, "query": "raw"},
+            {**BGE_M3, "query": "translated", "translator": TRANSLATOR},
+        ],
+        "rrf_k": 60,
+        "k": 100,
+    },
+    "multiquery_fusion_bm25_half": {
+        "name": "multiquery_fusion_bm25_half",
+        "description": "#6b: as #6, with the BM25 route at weight 0.5 (fixed, not tuned)",
+        "retriever": "fusion",
+        "routes": [
+            {**BGE_M3, "query": "raw"},
+            {**BM25, "query": "translated", "translator": TRANSLATOR, "weight": 0.5},
+            {**BGE_M3, "query": "translated", "translator": TRANSLATOR},
+        ],
+        "rrf_k": 60,
+        "k": 100,
+    },
 }
 
 
@@ -163,8 +198,11 @@ def run_config(config: dict, queries, root: Path) -> tuple[dict, float, float, d
         seconds, index_seconds = seconds + s, index_seconds + i
         translation = translation or t  # every translated route shares one cache
     t0 = time.perf_counter()
+    weights = [route.get("weight", 1.0) for route in config["routes"]]
     fused = {
-        q.qid: rrf([r[q.qid] for r in per_route], k=config["rrf_k"], depth=config["k"])
+        q.qid: rrf(
+            [r[q.qid] for r in per_route], k=config["rrf_k"], depth=config["k"], weights=weights
+        )
         for q in queries
     }
     return fused, seconds + time.perf_counter() - t0, index_seconds, translation

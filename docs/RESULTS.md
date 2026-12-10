@@ -61,6 +61,9 @@ One variable changes per row. Recall@10 unless stated. Latency is per query, ave
 | 4 | Translate → English (DeepSeek), then BM25 | 0.623 | 0.553 | 0.714 | 0.572 | 0.601 | 0.703 | 652 | 0.03–0.05 |
 | 5 | Translate → English, then hybrid BM25 + bge-m3 (RRF) | 0.828 | **0.903** | 0.807 | 0.756 | 0.804 | 0.848 | 765 | 0.03–0.05 |
 | 5a | *Diagnostic:* translate → English, then bge-m3 only | **0.873** | 0.886 | **0.812** | **0.883** | **0.884** | **0.913** | 767 | 0.03–0.05 |
+| 6 | Multi-query fusion: dense(original) + BM25(translated) + dense(translated), RRF | 0.836 | **0.908** | 0.823 | 0.772 | 0.790 | 0.862 | 1,005 | 0.03–0.05 |
+| 6a | #6 without the BM25 route | 0.844 | 0.886 | 0.818 | 0.856 | 0.790 | 0.848 | 904 | 0.03–0.05 |
+| 6b | #6 with BM25 at weight 0.5 (fixed, not tuned) | 0.871 | **0.908** | **0.854** | 0.828 | 0.877 | 0.884 | 958 | 0.03–0.05 |
 
 ### #3: a second multilingual embedding model
 
@@ -102,3 +105,22 @@ Both routes search the translated query (English queries pass through), and thei
 - **The hybrid is still better than no translation** (0.828 against 0.789 for raw dense, not significant: p ≈ 0.21), so the answer to "does hybrid help after translation?" is: compared with BM25 alone, a lot (0.623 → 0.828); compared with dense alone, no.
 - **Cost:** the same translation call as #4 ($0.03–0.05 per 1,000 queries, about 650 ms averaged over all queries). Fusion adds well under a millisecond.
 - **What this means for #6** (dense on the original + BM25 on the translation + dense on the translation, by RRF): the BM25 route is the weak one, so equal-weight fusion may land below 5a. #6 runs as the spec defines it; whether a run without BM25, or with BM25 weighted down, does better is worth a follow-up row.
+
+### #6: multi-query fusion
+
+Three routes, fused by RRF (k = 60): bge-m3 on the original query, BM25 on the translation, and bge-m3 on the translation. Config `multiquery_fusion`. Two follow-up rows test whether the BM25 route is the problem: 6a drops it (`multiquery_fusion_no_bm25`), and 6b keeps it at half weight (`multiquery_fusion_bm25_half`). The 0.5 was fixed before the run, not tuned on dev. All three reuse the cached translations.
+
+| Dev | 5a: dense, translated | 6: fusion | 6a: no BM25 | 6b: BM25 × 0.5 |
+|---|---|---|---|---|
+| Recall@10 | **0.873** | 0.836 | 0.844 | 0.871 |
+| Recall@20 | 0.923 | 0.920 | 0.915 | **0.929** |
+| MRR@10 | **0.782** | 0.707 | 0.764 | 0.746 |
+| Arabic queries, recall@10 vs 5a | | −0.059 (p ≈ 0.04) | −0.040 (p ≈ 0.05) | −0.011 (p ≈ 0.59) |
+| Parallel subset: Gulf | **0.833** | 0.688 | 0.781 | 0.729 |
+| Parallel subset: Egyptian | **0.833** | 0.698 | 0.760 | 0.823 |
+
+- **Combining both routes doesn't beat the better route alone.** The spec's #6 (0.836) lands between raw dense (0.789; +0.047, p ≈ 0.09) and translated dense (0.873; −0.038, p ≈ 0.08), and is clearly below 5a on Arabic queries (−0.059, p ≈ 0.04). MRR drops too (0.707 against 0.782, p ≈ 0.01).
+- **BM25 isn't the only weak route.** Dropping it (6a) doesn't recover 5a, because dense on the *original* query is just as weak on dialect: it pulls Gulf on the parallel subset from 0.83 to 0.78. With RRF's equal weights, a route that is good on MSA but poor on dialect dilutes the route that is good on both.
+- **Half-weight BM25 (6b) ties 5a** (0.871 against 0.873) and has the best recall@20 (0.929), so it widens the candidate pool without hurting the top. It wins on MSA (0.854) and English (0.908) and loses on Gulf (0.828 against 0.883). That's one fixed weight on dev, not a tuned result.
+- **Lesson:** RRF only adds when the routes are about equally good. Here translation already fixed the dialect gap, so the other routes mostly add noise. Fusion is worth more as a source of *candidates* for the reranker (#7), where recall@20 matters more than ranks 1–10.
+- **Cost:** the same single translation call as #4. Retrieval does two dense encodes instead of one, adding about 100–250 ms on CPU; with translation that's roughly 0.9–1.0 s per query on this laptop.
