@@ -41,7 +41,35 @@ English spelling.
 - Keep English words that are already in the message.
 - Output only the English translation, on one line."""
 
+# Ablation #8: v1 plus the whole glossary. All 153 entries go in, rather than only the ones
+# that match the query: Arabic inflection makes matching unreliable, and a constant prefix is
+# billed at the cache-hit price. The glossary is frozen; a change needs a new version name.
+GLOSSARY_VERSION = "v2-glossary"
+GLOSSARY_RULES = """
+
+Use the company's own English terms. The glossary below lists each English term with Arabic \
+ways customers say it. When the message expresses one of these ideas, in any form or dialect, \
+use the English term. When it doesn't, ignore the entry; never add a term the customer didn't \
+mean.
+
+Glossary:
+"""
+
 _ARABIC_LETTER = re.compile(r"[ء-ي]")
+
+
+def system_prompt(prompt_version: str, glossary_path: Path | None = None) -> str:
+    if prompt_version == PROMPT_VERSION:
+        return SYSTEM_PROMPT
+    if prompt_version != GLOSSARY_VERSION or glossary_path is None:
+        raise ValueError(f"unknown prompt version {prompt_version!r}, or no glossary given")
+    lines = []
+    for raw in glossary_path.read_text(encoding="utf-8").splitlines():
+        e = json.loads(raw)
+        forms = dict.fromkeys(f for forms in e["variants"].values() for f in forms)
+        lines.append(f"{e['kb_term']}: {'، '.join(forms)}")
+    return SYSTEM_PROMPT + GLOSSARY_RULES + "\n".join(lines)
+
 
 # USD per 1M tokens, from https://api-docs.deepseek.com/quick_start/pricing (checked
 # 2026-11-15). Off-peak is half of peak. Peak: 01:00-04:00 and 06:00-10:00 UTC, Mon-Fri
@@ -119,12 +147,15 @@ class DeepSeekTranslator:
         base_url: str = "https://api.deepseek.com",
         timeout: float = 60.0,
         retries: int = 4,
+        prompt_version: str = PROMPT_VERSION,
+        glossary_path: Path | None = None,
     ):
         if not api_key:
             raise RuntimeError("DEEPSEEK_API_KEY is not set (add it to .env).")
         self.api_key, self.model, self.base_url = api_key, model, base_url.rstrip("/")
         self.timeout, self.retries = timeout, retries
-        self.prompt_version = PROMPT_VERSION
+        self.prompt_version = prompt_version
+        self.system = system_prompt(prompt_version, glossary_path)
 
     def _post(self, body: dict) -> dict:
         req = urllib.request.Request(
@@ -156,7 +187,7 @@ class DeepSeekTranslator:
         body = {
             "model": self.model,
             "messages": [
-                {"role": "system", "content": SYSTEM_PROMPT},
+                {"role": "system", "content": self.system},
                 {"role": "user", "content": text},
             ],
             "thinking": {"type": "disabled"},

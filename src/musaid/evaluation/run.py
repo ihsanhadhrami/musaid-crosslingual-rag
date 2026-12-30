@@ -151,6 +151,47 @@ CONFIGS["multiquery_fusion_rerank_translated"] = _rerank(
 )
 
 
+# Ablation #8: the same pipelines, with the glossary in the translation prompt.
+GLOSSARY_TRANSLATOR = {"model": "deepseek-flash", "prompt_version": "v2-glossary"}
+
+
+def _with_glossary(config: dict) -> dict:
+    """A copy of a config in which every translated query uses the glossary prompt."""
+    out = dict(config)
+    if "translator" in out:
+        out["translator"] = GLOSSARY_TRANSLATOR
+    if "base" in out:
+        out["base"] = _with_glossary(out["base"])
+    if "routes" in out:
+        out["routes"] = [_with_glossary(r) for r in out["routes"]]
+    return out
+
+
+def _with_metadata(config: dict) -> dict:
+    """Ablation #9: filter the candidates by metadata, before the reranker if there is one."""
+    if config["retriever"] == "rerank":
+        return {**config, "base": _with_metadata(config["base"])}
+    return {"retriever": "metadata", "base": config, "k": config["k"]}
+
+
+for _base, _suffix in [
+    ("multiquery_fusion_rerank", ""),
+    ("multiquery_fusion_rerank_translated", "a"),
+    ("dense_bge_m3_translated", "b"),
+]:
+    _g = _with_glossary(CONFIGS[_base])
+    CONFIGS[f"{_base}_glossary"] = {
+        **_g,
+        "name": f"{_base}_glossary",
+        "description": f"#8{_suffix}: {_base} + glossary in the translation prompt",
+    }
+    CONFIGS[f"{_base}_glossary_metadata"] = {
+        **_with_metadata(_g),
+        "name": f"{_base}_glossary_metadata",
+        "description": f"#9{_suffix}: {_base} + glossary + country/superseded filter",
+    }
+
+
 def build_retriever(config: dict, root: Path):
     from musaid.retrieval.bm25 import load_chunks
 
@@ -196,7 +237,11 @@ def query_texts(config: dict, queries, root: Path) -> tuple[list[str], dict | No
     def make():
         s = get_settings()
         return DeepSeekTranslator(
-            s.deepseek_api_key.get_secret_value(), model=tr["model"], base_url=s.deepseek_base_url
+            s.deepseek_api_key.get_secret_value(),
+            model=tr["model"],
+            base_url=s.deepseek_base_url,
+            prompt_version=tr["prompt_version"],
+            glossary_path=root / "data" / "glossary" / "glossary.jsonl",
         )
 
     texts, records = translate_all(raw, cache, tr["model"], tr["prompt_version"], make)
@@ -218,6 +263,16 @@ def run_config(config: dict, queries, root: Path) -> tuple[dict, float, float, d
     A rerank config runs its base config, then rescores the base's top `depth` with a
     cross-encoder; its seconds add the reranker's compute time.
     """
+    if config["retriever"] == "metadata":
+        from musaid.retrieval.bm25 import load_chunks
+        from musaid.retrieval.metadata import metadata_filter
+
+        base, seconds, index_seconds, translation = run_config(config["base"], queries, root)
+        chunks = {c["chunk_id"]: c for c in load_chunks(root)}
+        t0 = time.perf_counter()
+        kept = {q.qid: metadata_filter(q.query, base[q.qid], chunks) for q in queries}
+        return kept, seconds + time.perf_counter() - t0, index_seconds, translation
+
     if config["retriever"] == "rerank":
         from musaid.retrieval.bm25 import load_chunks
         from musaid.retrieval.rerank import CrossEncoderReranker
