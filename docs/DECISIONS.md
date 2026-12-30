@@ -290,3 +290,24 @@ The same inspection found three content problems, fixed in the articles: a repea
 - Dev results from before this ADR used the old labels. All dev rows are rerun on the new ones.
 - Dev no longer has a multi-hop query; multi-hop is reported from test only.
 - If the author later verifies more queries, `verified_by` changes to `human`. In the test set that takes a re-lock with an ADR, as ADR-012 says.
+
+## ADR-015: How answers are generated and checked
+
+**Status:** Accepted (2026-12-30)
+
+**Context:** Phase 5 needs grounded replies in the customer's language, clarifying questions and escalation. The spec suggests a frontier model such as Claude Sonnet for generation. The project only has a DeepSeek key.
+
+**Decision:**
+- **One call decides and writes.** `deepseek-flash` gets the top 5 chunks and returns JSON: an action (answer, clarify or escalate), the reply and the cited chunk IDs. This keeps the Arabic path to two LLM calls: translation and generation.
+- **Arabic questions get clear, friendly MSA**, also when they are in dialect. It reads naturally in all three countries, and the author can check it. Code-switched questions count as Arabic.
+- **Digits are always Western** (0-9). **Button and menu names stay in English**, in quotes, as the KB writes them.
+- **Rules check every answer before it is returned:** cited IDs were in the passages, every number is in a cited passage or the question, and the language matches. A failed answer goes back to the model once with the problems listed. If it fails again, the case is escalated.
+- "Days" doesn't pass for "business days" in the number check.
+- **Customer country:** a country named in the message wins over the app's country setting. With neither, it is unknown, and dialect is never used to guess it.
+- **LLM judge:** `deepseek-v4-pro` grades faithfulness and correctness against the reference answer.
+
+**Prompt history (dev, translate + bge-m3 retrieval):** three versions were tried and a3 is frozen. a1 asked for the country too often. a2 went too far the other way and listed all three countries instead of asking (clarification 1.00 → 0.62). a3 separates "the value asked for differs by country" from "a detail in the answer differs by country".
+
+**Consequences:**
+- The judge and the generator come from the same vendor, and the judge isn't validated yet: it needs 80-100 human labels (`data/eval/judge_calibration.yaml`). Until then its numbers are provisional.
+- Two "unanswerable" dev queries (q-0432, q-0436) get replies that the KB partly supports. The labels stay: gold isn't changed after seeing a system's output.
