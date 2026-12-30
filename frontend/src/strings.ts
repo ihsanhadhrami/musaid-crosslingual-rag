@@ -40,7 +40,11 @@ export const STRINGS: Record<Lang, Strings> = {
     country: "بلد الحساب",
     anyCountry: "غير محدد",
     countries: { SA: "السعودية", AE: "الإمارات", EG: "مصر" },
-    status: { answered: "إجابة من مركز المساعدة", clarify: "نحتاج توضيحاً", escalated: "تحويل إلى موظف دعم" },
+    status: {
+      answered: "إجابة من مركز المساعدة",
+      clarify: "نحتاج توضيحاً",
+      escalated: "تحويل إلى موظف دعم",
+    },
     sources: (n) => (n === 1 ? "المصدر بالإنجليزية" : `المصادر بالإنجليزية (${n})`),
     helpful: "هل أفادتك الإجابة؟",
     yes: "نعم",
@@ -67,7 +71,11 @@ export const STRINGS: Record<Lang, Strings> = {
     country: "Account country",
     anyCountry: "Not set",
     countries: { SA: "Saudi Arabia", AE: "UAE", EG: "Egypt" },
-    status: { answered: "Answer from the help center", clarify: "One detail needed", escalated: "Passed to a support agent" },
+    status: {
+      answered: "Answer from the help center",
+      clarify: "One detail needed",
+      escalated: "Passed to a support agent",
+    },
     sources: (n) => (n === 1 ? "Source" : `Sources (${n})`),
     helpful: "Did this help?",
     yes: "Yes",
@@ -85,10 +93,26 @@ export const STRINGS: Record<Lang, Strings> = {
 
 /** Gulf, Egyptian, English and an ambiguous one that should trigger a clarifying question. */
 export const EXAMPLES = [
-  { topic: { ar: "البطاقات", en: "Cards" }, icon: "card", question: "ضاع كرتي وأنا في الرياض، وش أسوي؟" },
-  { topic: { ar: "الحساب", en: "Account" }, icon: "account", question: "ابني عنده ١٧ سنة واحنا في مصر، ينفع يفتح حساب؟" },
-  { topic: { ar: "الاعتراضات", en: "Disputes" }, icon: "dispute", question: "How long do I have to dispute a card payment in the UAE?" },
-  { topic: { ar: "التحويلات", en: "Transfers" }, icon: "transfer", question: "كم الحد اليومي للتحويل؟" },
+  {
+    topic: { ar: "البطاقات", en: "Cards" },
+    icon: "card",
+    question: "ضاع كرتي وأنا في الرياض، وش أسوي؟",
+  },
+  {
+    topic: { ar: "الحساب", en: "Account" },
+    icon: "account",
+    question: "ابني عنده ١٧ سنة واحنا في مصر، ينفع يفتح حساب؟",
+  },
+  {
+    topic: { ar: "الاعتراضات", en: "Disputes" },
+    icon: "dispute",
+    question: "How long do I have to dispute a card payment in the UAE?",
+  },
+  {
+    topic: { ar: "التحويلات", en: "Transfers" },
+    icon: "transfer",
+    question: "كم الحد اليومي للتحويل؟",
+  },
 ] as const;
 
 export const isArabic = (text: string) => /[ء-ي]/.test(text);

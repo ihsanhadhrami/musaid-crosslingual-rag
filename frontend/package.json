@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "test": "node --test src/evidence.test.ts",
     "build": "tsc --noEmit && vite build"
   },
   "dependencies": {
