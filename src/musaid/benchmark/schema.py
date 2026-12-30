@@ -81,6 +81,7 @@ class QuerySource(_Strict):
     split_with: str | None = Field(default=None, pattern=QID_PATTERN)  # near-paraphrase: same split
     difficulty: Difficulty
     verified: bool = False
+    verified_by: Literal["human", "claude"] | None = None  # who checked it (ADR-014)
     notes: str = ""
 
 
@@ -103,4 +104,5 @@ class Query(_Strict):
     parallel_group: str | None
     about_old_policy: bool
     difficulty: Difficulty
+    verified_by: Literal["human", "claude"] | None = None
     split: Split | None = None

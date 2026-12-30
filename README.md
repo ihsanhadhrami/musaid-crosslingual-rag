@@ -58,7 +58,7 @@ frontend/        React + Tailwind (Phase 7)
 
 - **Smaller KB than the spec's target.** The knowledge base is 354 articles and 600 chunks, below the 1,000–3,000 in the plan (ADR-008).
 - **Mostly LLM-drafted text.** Only 40 of the 200 help articles are rewritten by hand (ADR-007). Results are reported separately for rewritten and draft gold articles.
-- **LLM-drafted, human-verified queries.** The evaluation queries were drafted with an LLM from customer intents, then checked and corrected by a native Arabic speaker. The same author wrote the glossary, so query wording may overlap with glossary forms; that overlap is measured before glossary results are reported.
+- **LLM-drafted queries, mostly LLM-reviewed.** The evaluation queries were drafted with Claude from customer intents. A native Arabic speaker checked 50 of the 404; Claude reviewed the other 354 against the knowledge base, so that check isn't independent (ADR-014). Each query's `verified_by` field says which. The same author wrote the glossary, so query wording may overlap with glossary forms; that overlap is measured before glossary results are reported.
 
 ## Scope
 

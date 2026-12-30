@@ -99,7 +99,7 @@ Gold chunks are the chunks a good retriever must return for the query to be answ
 4. **Partial chunks aren't gold.** A chunk that covers the topic but not the asked fact is a hard negative, not gold.
 5. **Never gold: superseded chunks.** A chunk whose article has `superseded_by` set is never gold for a question about current policy. The one exception is a query that explicitly asks about the old policy ("what was the limit last year?"). Allow at most five of those in the whole set.
 6. **Country.** If the query gives a country, the gold chunk must cover that country. Check the chunk's `countries` and its headings.
-7. **Read every gold chunk in full** before you label it. Use the search helper to *find* candidates, never to *decide*. Then set `verified: true`. The builder rejects unverified answerable queries from the final set.
+7. **Read every gold chunk in full** before you label it. Use the search helper to *find* candidates, never to *decide*. Then set `verified: true` and `verified_by: human` (or `claude`, ADR-014). The builder rejects unverified answerable queries from the final set.
 8. **Check for competitors.** Before you finalize, search once more with different words. If another chunk also fully answers the query, rule 3 applies.
 
 **Gold source (ADR-010).** About 70% of answerable queries should have their gold answer in one of the 40 hand-rewritten articles (50 chunks); about 30% should point at draft articles. You don't enter this; the builder derives `gold_source` from the first gold chunk (`rewritten`, `draft` or `mixed` for multi-hop across both). Keep an eye on the running count the builder prints.
@@ -214,6 +214,7 @@ You write YAML in `data/eval/source/`. The builder adds `script`, `gold_source` 
   parallel_group: null
   difficulty: medium
   verified: true
+  verified_by: human
   notes: ""
 ```
 
@@ -265,3 +266,6 @@ Add one line per decision that the rules above didn't settle: date, query id, ru
 - 2026-11-12, pg-004: **a procedure that is the same in every country isn't ambiguous**, even when a number in the same chunk differs by country (delivery times), as long as the question asks for the steps and not the number.
 - 2026-11-14, q-0021 and q-0040: **words borrowed across dialects are realistic; keep them.** Gulf speakers often say أي حاجة, and لألوه is Levantine for "for himself" (as in إلو / حقه). Label by the dialect of the query as a whole (§3), and don't "correct" a borrowed word into a textbook form. The native annotator's judgment on what people actually say wins.
 - 2026-11-15, all queries: **Arabizi and Levantine are dropped** (ADR-013). The 58 Arabizi queries are deleted; `levantine_egyptian` becomes `egyptian`. q-0022 keeps its borrowed "شو بعمل" (Egyptian as a whole, per the ruling above); q-0070 was reworded from قديش to Egyptian "بتاخدوا عليه كام".
+- 2026-12-30, q-0264 and q-0278: **a hotel hold can last up to 30 calendar days**, not the standard 7 (kb-0123, kb-0203#c3). Chunks that give only the 7-day rule aren't gold when the query is about how long a hotel hold lasts.
+- 2026-12-30, ambiguous queries: **rule 3 applies to them too.** Every chunk that gives the answer for all countries is gold, up to 3.
+- 2026-12-30, kb-0201#c7: it answers more than 8 intents, so q-0339 and q-0390 list kb-0308#c0 instead, which answers them equally well.

@@ -269,3 +269,24 @@ The same inspection found three content problems, fixed in the articles: a repea
 - Results from before this ADR aren't comparable to later ones. The Phase 3 baselines and ablation #3 were rerun on the new dev set.
 - The weakest variety is no longer Arabizi, so the headline gap is dialect (Gulf, Egyptian) against MSA and English.
 - The agreement sample was redrawn (the sheet was still blank).
+
+## ADR-014: Claude reviewed the remaining queries, and each label says who checked it
+
+**Status:** Accepted (2026-12-30)
+
+**Context:** The plan was for the author, a native Arabic speaker, to verify all 404 Claude-drafted queries. 50 were recorded as verified (`parallel_01`). To save time, the author asked Claude to review the other 354 and to go on from there.
+
+**Decision:**
+- Claude read every query, its gold chunks in full and the closest competing chunks, and applied docs/ANNOTATION.md. For the `not_in_kb` queries it searched the KB text for the topic.
+- Every query carries `verified_by: human` or `verified_by: claude`, also in the published files. The build fails if a verified query doesn't say who checked it. No Claude-reviewed query may be described as human-verified.
+- Changes to the 354: 99 gold sets. Nearly all were missing equivalents under §5 rule 3 (another chunk that also fully answers the query). Three reference answers were corrected: q-0264 and q-0278 (hotels can hold money for up to 30 calendar days, not 7) and q-0348. q-0348 also moved from `multi_hop` to `policy_eligibility`, because one chunk answers it.
+- No Arabic wording was changed. Claude found nothing that looked like a typo, but its ear for dialect isn't a native speaker's.
+- The designs of ablations #8 (glossary prompt) and #9 (metadata rules) were committed (25d5146) before Claude read any test query for this review.
+- The test set is locked on these labels.
+
+**Consequences:**
+- **The check isn't independent.** Claude drafted and reviewed the same labels, so shared blind spots survive. The second-annotator agreement check (ANNOTATION.md §14) is still open and matters more now.
+- Results on the 50 human-verified queries can be computed separately through `verified_by`.
+- Dev results from before this ADR used the old labels. All dev rows are rerun on the new ones.
+- Dev no longer has a multi-hop query; multi-hop is reported from test only.
+- If the author later verifies more queries, `verified_by` changes to `human`. In the test set that takes a re-lock with an ADR, as ADR-012 says.

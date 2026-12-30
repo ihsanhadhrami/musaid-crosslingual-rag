@@ -215,6 +215,8 @@ def _check_one(q: QuerySource, chunks: dict[str, ChunkInfo], err, warn) -> None:
             err("answerable query has no reference_answer")
         if not q.verified:
             warn("not verified: read every gold chunk, then set verified: true")
+        elif q.verified_by is None:
+            err("verified is true, so verified_by must say who checked it (ADR-014)")
     else:
         if q.type != QueryType.UNANSWERABLE:
             err("answerable is false, so type must be unanswerable")

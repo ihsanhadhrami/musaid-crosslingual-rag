@@ -1,9 +1,11 @@
 # Parallel subset, intents pg-011 to pg-020 (ANNOTATION.md §10).
-# Claude-drafted; verified: false until a human has read the gold chunks.
+# Claude-drafted, Claude-reviewed (verified_by: claude; ADR-014).
 
 # pg-011: cancelling a transfer just sent to the wrong number
 - <<: &pg011
     parallel_group: pg-011
+    verified: true
+    verified_by: claude
     type: number_sensitive
     country: null
     gold_chunk_ids: [kb-0044#c0, kb-0043#c0, kb-0062#c0]
@@ -40,6 +42,8 @@
 # pg-012: international transfer fee from Saudi Arabia (trap: kb-0038 2025 says 2%)
 - <<: &pg012
     parallel_group: pg-012
+    verified: true
+    verified_by: claude
     type: superseded_trap
     country: SA
     gold_chunk_ids: [kb-0037#c0, kb-0206#c1, kb-0147#c0]
@@ -78,6 +82,8 @@
 # pg-013: sending money abroad from Egypt (not available)
 - <<: &pg013
     parallel_group: pg-013
+    verified: true
+    verified_by: claude
     type: country_specific
     country: EG
     gold_chunk_ids: [kb-0036#c0, kb-0201#c6, kb-0070#c0]
@@ -113,6 +119,8 @@
 # pg-014: adding the card to Apple Pay, UAE (availability differs by country, so it's stated)
 - <<: &pg014
     parallel_group: pg-014
+    verified: true
+    verified_by: claude
     type: procedural
     country: AE
     gold_chunk_ids: [kb-0111#c0]
@@ -149,6 +157,8 @@
 # pg-015: a card payment the customer didn't make, UAE (dirhams)
 - <<: &pg015
     parallel_group: pg-015
+    verified: true
+    verified_by: claude
     type: number_sensitive
     country: AE
     gold_chunk_ids: [kb-0090#c0, kb-0215#c0, kb-0170#c0]
@@ -185,6 +195,8 @@
 # pg-016: temporary daily limit increase for a car payment, Saudi Arabia
 - <<: &pg016
     parallel_group: pg-016
+    verified: true
+    verified_by: claude
     type: number_sensitive
     country: SA
     gold_chunk_ids: [kb-0150#c0, kb-0069#c0, kb-0308#c0]
@@ -222,6 +234,8 @@
 # pg-017: extra checks and held transfers caused by a VPN
 - <<: &pg017
     parallel_group: pg-017
+    verified: true
+    verified_by: claude
     type: troubleshooting
     country: null
     gold_chunk_ids: [kb-0187#c0]
@@ -258,9 +272,11 @@
 # pg-018: what happens to the balance when you close your account, Egypt
 - <<: &pg018
     parallel_group: pg-018
+    verified: true
+    verified_by: claude
     type: number_sensitive
     country: EG
-    gold_chunk_ids: [kb-0193#c0]
+    gold_chunk_ids: [kb-0193#c0, kb-0201#c12]
     reference_answer: >-
       When you close the account you choose a bank account in your own name, and in Egypt the
       remaining balance is paid to it within 7 business days.
@@ -294,6 +310,8 @@
 # pg-019: contactless payment limit without a PIN, UAE (2025 card terms agree, so no trap)
 - <<: &pg019
     parallel_group: pg-019
+    verified: true
+    verified_by: claude
     type: number_sensitive
     country: AE
     gold_chunk_ids: [kb-0113#c0, kb-0148#c0, kb-0203#c2]
@@ -329,6 +347,8 @@
 # pg-020: paid online, goods never arrived, seller silent (steps are the same everywhere)
 - <<: &pg020
     parallel_group: pg-020
+    verified: true
+    verified_by: claude
     type: procedural
     country: null
     gold_chunk_ids: [kb-0099#c0]

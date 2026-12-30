@@ -1,9 +1,11 @@
 # Parallel subset, intents pg-021 to pg-030 (ANNOTATION.md §10).
-# Claude-drafted; verified: false until a human has read the gold chunks.
+# Claude-drafted, Claude-reviewed (verified_by: claude; ADR-014).
 
 # pg-021: is it too late to dispute a wrong transfer after a month, UAE
 - <<: &pg021
     parallel_group: pg-021
+    verified: true
+    verified_by: claude
     type: number_sensitive
     country: AE
     gold_chunk_ids: [kb-0075#c0, kb-0077#c0, kb-0201#c12]
@@ -41,6 +43,8 @@
 # pg-022: failed payment deducted from the balance, Egypt
 - <<: &pg022
     parallel_group: pg-022
+    verified: true
+    verified_by: claude
     type: number_sensitive
     country: EG
     gold_chunk_ids: [kb-0071#c3, kb-0072#c0, kb-0042#c0]
@@ -78,6 +82,8 @@
 # pg-023: scammed by a fake seller after approving the payment (buried exception)
 - <<: &pg023
     parallel_group: pg-023
+    verified: true
+    verified_by: claude
     type: policy_eligibility
     country: null
     gold_chunk_ids: [kb-0090#c1, kb-0215#c0, kb-0156#c0]
@@ -114,6 +120,8 @@
 # pg-024: locked for the third time in a day (buried exception)
 - <<: &pg024
     parallel_group: pg-024
+    verified: true
+    verified_by: claude
     type: troubleshooting
     country: null
     gold_chunk_ids: [kb-0154#c0, kb-0168#c0]
@@ -150,6 +158,8 @@
 # pg-025: should I resubmit my ID while it's "In review"?
 - <<: &pg025
     parallel_group: pg-025
+    verified: true
+    verified_by: claude
     type: troubleshooting
     country: null
     gold_chunk_ids: [kb-0007#c0, kb-0009#c0]
@@ -186,6 +196,8 @@
 # pg-026: unverified in Dubai: daily sending limit + what's needed to verify (multi-hop)
 - <<: &pg026
     parallel_group: pg-026
+    verified: true
+    verified_by: claude
     type: multi_hop
     country: AE
     gold_chunk_ids: [kb-0140#c0, kb-0004#c0, kb-0010#c0]
@@ -224,6 +236,8 @@
 # pg-027: lost card replacement fee, Saudi Arabia (trap: kb-0134 2025 says SAR 35)
 - <<: &pg027
     parallel_group: pg-027
+    verified: true
+    verified_by: claude
     type: superseded_trap
     country: SA
     gold_chunk_ids: [kb-0109#c0, kb-0131#c0, kb-0107#c0]
@@ -261,9 +275,11 @@
 # pg-028: can't close the account while a dispute is open (buried exception)
 - <<: &pg028
     parallel_group: pg-028
+    verified: true
+    verified_by: claude
     type: policy_eligibility
     country: null
-    gold_chunk_ids: [kb-0193#c0, kb-0201#c12]
+    gold_chunk_ids: [kb-0193#c0, kb-0201#c12, kb-0208#c3]
     reference_answer: >-
       Yes. An account with an open dispute can't be closed. Wait until the dispute is resolved, or
       cancel it, and then try again.
@@ -296,6 +312,8 @@
 # pg-029: can't pay a new recipient right after setting up a new phone
 - <<: &pg029
     parallel_group: pg-029
+    verified: true
+    verified_by: claude
     type: troubleshooting
     country: null
     gold_chunk_ids: [kb-0178#c0, kb-0160#c0, kb-0170#c0]
@@ -334,6 +352,8 @@
 # pg-030: asked for a PIN on a small tap payment
 - <<: &pg030
     parallel_group: pg-030
+    verified: true
+    verified_by: claude
     type: troubleshooting
     country: null
     gold_chunk_ids: [kb-0113#c0]

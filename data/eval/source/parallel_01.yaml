@@ -1,5 +1,5 @@
 # Parallel subset, intents pg-001 to pg-010 (ANNOTATION.md §10).
-# Claude-drafted; every query is verified: false until a human has read its gold chunks.
+# Claude-drafted, human-verified (verified_by: human).
 # Shared labels live once per group in the `<<: &pgNNN` anchor; each query only sets
 # its own qid, query, variety and difficulty.
 
@@ -7,6 +7,7 @@
 - <<: &pg001
     parallel_group: pg-001
     verified: true
+    verified_by: human
     type: number_sensitive
     country: SA
     gold_chunk_ids: [kb-0075#c1, kb-0071#c1, kb-0072#c0]
@@ -45,6 +46,7 @@
 - <<: &pg002
     parallel_group: pg-002
     verified: true
+    verified_by: human
     type: number_sensitive
     country: EG
     gold_chunk_ids: [kb-0007#c0, kb-0009#c0, kb-0030#c0]
@@ -81,6 +83,7 @@
 - <<: &pg003
     parallel_group: pg-003
     verified: true
+    verified_by: human
     type: superseded_trap
     country: SA
     gold_chunk_ids: [kb-0034#c0, kb-0201#c7, kb-0030#c0]
@@ -119,6 +122,7 @@
 - <<: &pg004
     parallel_group: pg-004
     verified: true
+    verified_by: human
     type: troubleshooting
     country: null
     gold_chunk_ids: [kb-0120#c0]
@@ -157,6 +161,7 @@
 - <<: &pg005
     parallel_group: pg-005
     verified: true
+    verified_by: human
     type: number_sensitive
     country: null
     gold_chunk_ids: [kb-0154#c0, kb-0173#c0, kb-0170#c0]
@@ -193,6 +198,7 @@
 - <<: &pg006
     parallel_group: pg-006
     verified: true
+    verified_by: human
     type: superseded_trap
     country: AE
     gold_chunk_ids: [kb-0071#c2, kb-0072#c0, kb-0074#c0]
@@ -231,6 +237,7 @@
 - <<: &pg007
     parallel_group: pg-007
     verified: true
+    verified_by: human
     type: country_specific
     country: EG
     gold_chunk_ids: [kb-0002#c0, kb-0019#c0, kb-0258#c0]
@@ -267,6 +274,7 @@
 - <<: &pg008
     parallel_group: pg-008
     verified: true
+    verified_by: human
     type: procedural
     country: EG
     gold_chunk_ids: [kb-0059#c0]
@@ -303,6 +311,7 @@
 - <<: &pg009
     parallel_group: pg-009
     verified: true
+    verified_by: human
     type: number_sensitive
     country: AE
     gold_chunk_ids: [kb-0109#c0, kb-0108#c0, kb-0126#c0]
@@ -341,6 +350,7 @@
 - <<: &pg010
     parallel_group: pg-010
     verified: true
+    verified_by: human
     type: troubleshooting
     country: null
     gold_chunk_ids: [kb-0161#c0, kb-0350#c0]

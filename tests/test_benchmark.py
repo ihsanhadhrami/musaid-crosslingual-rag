@@ -43,6 +43,7 @@ def q(**overrides):
         "critical_facts": ["5 business days"],
         "difficulty": "easy",
         "verified": True,
+        "verified_by": "human",
     }
     raw.update(overrides)
     return raw

@@ -1,10 +1,12 @@
 # Parallel subset, intents pg-031 to pg-040 (ANNOTATION.md §10).
 # pg-031..035 point at rewritten articles, pg-036..040 at drafts (ADR-010 mix).
-# Claude-drafted; verified: false until a human has read the gold chunks.
+# Claude-drafted, Claude-reviewed (verified_by: claude; ADR-014).
 
 # pg-031: maximum wallet balance for a verified account, Saudi Arabia
 - <<: &pg031
     parallel_group: pg-031
+    verified: true
+    verified_by: claude
     type: number_sensitive
     country: SA
     gold_chunk_ids: [kb-0028#c1, kb-0010#c0, kb-0135#c0]
@@ -41,6 +43,8 @@
 # pg-032: daily ATM cash limit, Egypt
 - <<: &pg032
     parallel_group: pg-032
+    verified: true
+    verified_by: claude
     type: number_sensitive
     country: EG
     gold_chunk_ids: [kb-0116#c0, kb-0136#c0, kb-0203#c2]
@@ -76,6 +80,8 @@
 # pg-033: Sahla Pay closed my account without notice or a reason
 - <<: &pg033
     parallel_group: pg-033
+    verified: true
+    verified_by: claude
     type: policy_eligibility
     country: null
     gold_chunk_ids: [kb-0195#c0, kb-0201#c13]
@@ -114,6 +120,8 @@
 # pg-034: is support open at 11 pm, Egypt
 - <<: &pg034
     parallel_group: pg-034
+    verified: true
+    verified_by: claude
     type: number_sensitive
     country: EG
     gold_chunk_ids: [kb-0185#c0, kb-0190#c0, kb-0309#c0]
@@ -150,6 +158,8 @@
 # pg-035: guaranteed crypto returns over WhatsApp
 - <<: &pg035
     parallel_group: pg-035
+    verified: true
+    verified_by: claude
     type: factual
     country: null
     gold_chunk_ids: [kb-0164#c0]
@@ -186,6 +196,8 @@
 # pg-036: how long a transfer to India takes from the UAE (draft gold)
 - <<: &pg036
     parallel_group: pg-036
+    verified: true
+    verified_by: claude
     type: number_sensitive
     country: AE
     gold_chunk_ids: [kb-0217#c2, kb-0039#c0]
@@ -221,6 +233,8 @@
 # pg-037: dormancy fee after a year of no use, UAE (draft gold)
 - <<: &pg037
     parallel_group: pg-037
+    verified: true
+    verified_by: claude
     type: number_sensitive
     country: AE
     gold_chunk_ids: [kb-0137#c0, kb-0216#c0]
@@ -258,6 +272,8 @@
 # pg-038: PIN blocked after three wrong tries; do I need a new card? (draft gold)
 - <<: &pg038
     parallel_group: pg-038
+    verified: true
+    verified_by: claude
     type: troubleshooting
     country: null
     gold_chunk_ids: [kb-0105#c0]
@@ -293,6 +309,8 @@
 # pg-039: fees for receiving money from abroad (draft gold; same in every country)
 - <<: &pg039
     parallel_group: pg-039
+    verified: true
+    verified_by: claude
     type: factual
     country: null
     gold_chunk_ids: [kb-0040#c0, kb-0303#c0, kb-0145#c0]
@@ -329,6 +347,8 @@
 # pg-040: card payment limit when paying an Umrah package, Egypt (draft gold)
 - <<: &pg040
     parallel_group: pg-040
+    verified: true
+    verified_by: claude
     type: number_sensitive
     country: EG
     gold_chunk_ids: [kb-0248#c0, kb-0203#c2]
