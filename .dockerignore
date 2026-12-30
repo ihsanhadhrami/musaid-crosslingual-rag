@@ -1,0 +1,15 @@
+.git
+.venv
+.env
+.env.*
+**/__pycache__
+**/node_modules
+frontend/dist
+data/cache
+data/feedback
+data/sanity_check
+eval
+docs
+tests
+.claude
+claude

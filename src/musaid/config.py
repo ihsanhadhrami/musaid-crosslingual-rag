@@ -1,6 +1,7 @@
 """Runtime settings, read from environment variables (and `.env` in local dev)."""
 
 from functools import lru_cache
+from typing import Literal
 
 from pydantic import SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -24,6 +25,18 @@ class Settings(BaseSettings):
     # Query translation (Phase 4): DeepSeek, OpenAI-compatible API
     deepseek_api_key: SecretStr = SecretStr("")
     deepseek_base_url: str = "https://api.deepseek.com"
+
+    # Service (Phase 6)
+    musaid_root: str = ""  # folder that holds data/; default: the repository
+    musaid_store: Literal["memory", "pgvector"] = "memory"
+    musaid_generator: str = "deepseek-flash"
+    musaid_translation_prompt: str = "v1"
+    musaid_metadata_filter: bool = False
+    musaid_rate_per_minute: int = 10
+    musaid_daily_usd: float = 1.0
+    musaid_behind_proxy: bool = False
+    musaid_feedback_path: str = "data/feedback/feedback.jsonl"
+    musaid_frontend_dist: str = "frontend/dist"
 
     @property
     def database_url(self) -> str:

@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --color-paper: #f5f6f1;
+  --color-card: #ffffff;
+  --color-line: #d9ddd2;
+  --color-ink: #17231f;
+  --color-soft: #55635c;
+  --color-brand: #0b5f4a;
+  --color-brand-soft: #e2eee8;
+  --color-ask: #7a4a00;
+  --color-ask-soft: #fbedcf;
+  --color-hand: #2f4a78;
+  --color-hand-soft: #e3e9f4;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
+/* The box around the composer shows its focus instead. */
+textarea:focus-visible {
+  outline: none;
+}
+
+/* English source passages, rendered from the KB's markdown */
+.passage { font-size: 0.875rem; line-height: 1.6; }
+.passage > * + * { margin-top: 0.6rem; }
+.passage h2, .passage h3 { font-weight: 600; }
+.passage ul { list-style: disc; padding-inline-start: 1.2rem; }
+.passage ol { list-style: decimal; padding-inline-start: 1.2rem; }
+.passage table { display: block; overflow-x: auto; border-collapse: collapse; }
+.passage th, .passage td { border: 1px solid var(--color-line); padding: 0.3rem 0.6rem; text-align: start; }
+
+@keyframes pulse-dot { 50% { opacity: 0.25; } }
+.dot { animation: pulse-dot 1.2s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .dot { animation: none; } }

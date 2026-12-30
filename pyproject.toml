@@ -14,6 +14,8 @@ dependencies = [
     "ranx>=0.3.21",
     "bm25s>=0.3.16",
     "pystemmer>=3.1.0",
+    "fastapi>=0.115",
+    "uvicorn>=0.32",
 ]
 
 [dependency-groups]
@@ -25,7 +27,17 @@ dev = [
     "ruff>=0.7",
     "pytest>=8.3",
     "pre-commit>=4.0",
+    "httpx>=0.27",
 ]
+
+# CPU wheels on Linux (CI, Docker): the default ones bring several GB of CUDA libraries.
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
 
 [build-system]
 requires = ["hatchling"]

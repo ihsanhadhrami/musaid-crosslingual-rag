@@ -311,3 +311,20 @@ The same inspection found three content problems, fixed in the articles: a repea
 **Consequences:**
 - The judge and the generator come from the same vendor, and the judge isn't validated yet: it needs 80-100 human labels (`data/eval/judge_calibration.yaml`). Until then its numbers are provisional.
 - Two "unanswerable" dev queries (q-0432, q-0436) get replies that the KB partly supports. The labels stay: gold isn't changed after seeing a system's output.
+
+## ADR-016: The service, its guardrails and the CI gate
+
+**Status:** Accepted (2026-12-30)
+
+**Decision:**
+- **The API runs what was evaluated.** `musaid.service` uses the same translation, retrieval and generation code as the offline runs, and a test fails if its defaults differ from the production config named in `musaid.evaluation.gate`.
+- **Vectors are searched in memory by default.** With 600 chunks, exact search needs no index. `MUSAID_STORE=pgvector` searches in Postgres instead, for a larger KB or several API processes.
+- **It degrades instead of failing.** If translation fails, the original text is searched directly. If generation fails, the case is escalated with the best passages attached.
+- **Personal data is redacted before the model provider, the traces or the feedback file see it:** emails, phones, IBANs, cards and national IDs.
+- **Demo limits:** a per-IP rate limit and a daily spending cap, both in memory, so they hold per process and reset on restart.
+- **Clarifying questions show country buttons** that ask the same question again with the country set. Requests don't share a conversation.
+- **The CI gate needs no API key.** It retrieves for real over 60 dev queries (12 per variety) using the committed translations, and scores the committed replies. Replies made with an old prompt or for other passages fail as stale. One query may flip per variety; two may not.
+
+**Consequences:**
+- The gate can't see a change in DeepSeek itself, because CI never calls it.
+- The gate queries are dev queries, so the gate shows regressions, not quality.
