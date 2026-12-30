@@ -1,3 +1,4 @@
+import { ArrowLeftRight, ChevronDown, ChevronsUp, CreditCard, MapPin, Plus, ShieldAlert, UserRound } from "lucide-react";
 import { type FormEvent, type KeyboardEvent, useEffect, useRef, useState } from "react";
 import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -12,10 +13,34 @@ interface Turn {
 }
 
 const TONE: Record<Status, string> = {
-  answered: "bg-brand-soft text-brand",
-  clarify: "bg-ask-soft text-ask",
-  escalated: "bg-hand-soft text-hand",
+  answered: "text-mint",
+  clarify: "text-ask",
+  escalated: "text-hand",
 };
+
+const ICONS = { card: CreditCard, account: UserRound, dispute: ShieldAlert, transfer: ArrowLeftRight };
+
+/** Musaid's mark: the letter meem, its first letter. */
+function Mark({ className = "" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 64 64" fill="none" aria-hidden className={className}>
+      <defs>
+        <linearGradient id="meem" x1="50" y1="8" x2="12" y2="58" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#fff" />
+          <stop offset="0.5" stopColor="#c9d6ff" />
+          <stop offset="1" stopColor="#4fb4ff" />
+        </linearGradient>
+      </defs>
+      <path
+        d="M33 27a10 10 0 1 1 10 10H20c-7 0-10 3-10 10v11"
+        stroke="url(#meem)"
+        strokeWidth="8.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
 
 const direction = (text: string) =>
   isArabic(text) ? ({ dir: "rtl", lang: "ar" } as const) : ({ dir: "ltr", lang: "en" } as const);
@@ -51,7 +76,7 @@ function Feedback({ id, lang }: { id: string; lang: Lang }) {
           key={String(v)}
           type="button"
           onClick={() => send(v)}
-          className="min-h-11 min-w-11 cursor-pointer rounded-lg px-2 font-medium text-ink hover:bg-paper"
+          className="min-h-11 min-w-11 cursor-pointer rounded-full px-2 font-medium text-ink hover:bg-white/10"
         >
           {v ? t.yes : t.no}
         </button>
@@ -69,20 +94,18 @@ interface CardProps {
 function AnswerCard({ answer, lang, onCountry }: CardProps) {
   const t = STRINGS[lang];
   return (
-    <article className="overflow-hidden rounded-2xl border border-line bg-card">
-      <div className="space-y-3 p-4 sm:p-5">
-        <p className={`w-fit rounded-md px-2 py-0.5 text-sm font-medium ${TONE[answer.status]}`}>
-          {t.status[answer.status]}
-        </p>
+    <article className="glass overflow-hidden rounded-3xl">
+      <div className="space-y-2 p-4 sm:p-5">
+        <p className={`text-sm font-medium ${TONE[answer.status]}`}>{t.status[answer.status]}</p>
         <Reply text={answer.answer} />
         {answer.status === "clarify" && onCountry && (
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-2 pt-2">
             {(Object.keys(t.countries) as Country[]).map((c) => (
               <button
                 key={c}
                 type="button"
                 onClick={() => onCountry(c)}
-                className="min-h-11 cursor-pointer rounded-xl border border-line px-4 font-medium hover:border-brand hover:text-brand"
+                className="min-h-11 cursor-pointer rounded-full bg-white/10 px-5 font-medium hover:bg-mint hover:text-deep"
               >
                 {t.countries[c]}
               </button>
@@ -91,9 +114,10 @@ function AnswerCard({ answer, lang, onCountry }: CardProps) {
         )}
       </div>
       {answer.citations.length > 0 && (
-        <details className="border-t border-line">
-          <summary className="flex min-h-11 cursor-pointer items-center px-4 text-sm font-medium text-brand hover:bg-brand-soft sm:px-5">
+        <details className="group border-t border-line">
+          <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between bg-white/5 px-4 text-sm font-medium hover:bg-white/10 sm:px-5 [&::-webkit-details-marker]:hidden">
             {t.sources(answer.citations.length)}
+            <ChevronDown aria-hidden className="size-5 transition-transform group-open:rotate-180" />
           </summary>
           <div dir="ltr" lang="en" className="divide-y divide-line border-t border-line text-left">
             {answer.citations.map((c) => (
@@ -168,134 +192,184 @@ export default function App() {
   }
 
   return (
-    <div className="mx-auto flex min-h-dvh max-w-2xl flex-col px-4">
-      <header className="flex items-center justify-between gap-3 py-4">
-        <h1 className="flex items-baseline gap-2">
-          <span className="text-xl font-semibold text-brand">{lang === "ar" ? "مساعد" : "Musaid"}</span>
-          <span className="text-sm text-soft">{t.tagline}</span>
-        </h1>
-        <button
-          type="button"
-          lang={lang === "ar" ? "en" : "ar"}
-          onClick={() => setLang(lang === "ar" ? "en" : "ar")}
-          className="min-h-11 cursor-pointer rounded-lg px-3 text-sm font-medium text-brand hover:bg-brand-soft"
-        >
-          {t.other}
-        </button>
-      </header>
+    <>
+      <div
+        aria-hidden
+        className={`aurora pointer-events-none fixed inset-0 ${turns.length ? "opacity-60" : ""}`}
+      />
+      <div className="relative mx-auto flex min-h-dvh max-w-2xl flex-col px-4">
+        <header className="grid grid-cols-[3rem_1fr_3rem] items-center py-4">
+          {turns.length > 0 ? (
+            <button
+              type="button"
+              aria-label={t.newChat}
+              title={t.newChat}
+              disabled={pending}
+              onClick={() => setTurns([])}
+              className="grid size-12 cursor-pointer place-items-center rounded-full bg-white/12 hover:bg-white/20 disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              <Plus aria-hidden className="size-5" />
+            </button>
+          ) : (
+            <span className="grid size-12 place-items-center">
+              <Mark className="mark-small size-8" />
+            </span>
+          )}
+          <p className="text-center font-display text-2xl uppercase">{t.name}</p>
+          <button
+            type="button"
+            lang={lang === "ar" ? "en" : "ar"}
+            aria-label={t.other}
+            title={t.other}
+            onClick={() => setLang(lang === "ar" ? "en" : "ar")}
+            className="grid size-12 cursor-pointer place-items-center rounded-full bg-white/12 font-medium hover:bg-white/20"
+          >
+            {lang === "ar" ? "EN" : "ع"}
+          </button>
+        </header>
 
-      <main className="flex-1 pb-6">
-        {turns.length === 0 ? (
-          <div className="pt-8 sm:pt-16">
-            <h2 className="text-2xl font-semibold text-balance sm:text-3xl">{t.intro}</h2>
-            <p className="mt-3 leading-7 text-soft">{t.demo}</p>
-            <h3 className="mt-8 mb-2 text-sm font-medium text-soft">{t.try}</h3>
-            <ul className="divide-y divide-line rounded-2xl border border-line bg-card">
-              {EXAMPLES.map((q) => (
-                <li key={q} className="first:rounded-t-2xl last:rounded-b-2xl">
-                  <button
-                    type="button"
-                    {...direction(q)}
-                    onClick={() => run(q)}
-                    className="min-h-12 w-full cursor-pointer px-4 py-3 text-start hover:text-brand"
+        <main className="flex-1 pb-8">
+          {turns.length === 0 ? (
+            <div className="pt-1 sm:pt-14">
+              <h1 className="font-display text-4xl leading-tight uppercase sm:text-6xl">{t.greeting}</h1>
+              <p className="mt-1 text-soft sm:mt-2 sm:text-lg">{t.intro}</p>
+              <ul className="mt-5 grid gap-2.5 sm:mt-8 sm:gap-3 sm:grid-cols-2">
+                {EXAMPLES.map(({ topic, icon, question }) => {
+                  const Icon = ICONS[icon];
+                  return (
+                    <li key={question}>
+                      <button
+                        type="button"
+                        onClick={() => run(question)}
+                        className="glass flex h-full w-full cursor-pointer items-center gap-4 rounded-2xl px-4 py-3 text-start sm:py-4 hover:brightness-130"
+                      >
+                        <span className="grid size-11 shrink-0 place-items-center rounded-full bg-white/8">
+                          <Icon aria-hidden className="size-5" strokeWidth={1.75} />
+                        </span>
+                        <span className="min-w-0 flex-1">
+                          <span className="block font-semibold">{topic[lang]}</span>
+                          <bdi lang={direction(question).lang} className={`block text-soft ${lang === "ar" ? "text-right" : "text-left"}`}>
+                            {question}
+                          </bdi>
+                        </span>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+              <p className="mt-4 text-sm leading-6 sm:mt-6 text-soft">{t.demo}</p>
+            </div>
+          ) : (
+            <>
+              <h1 className="sr-only">{t.greeting}</h1>
+              <ol className="space-y-8" aria-live="polite">
+                {turns.map((turn, i) => (
+                  <li
+                    key={turn.key}
+                    ref={i === turns.length - 1 ? last : undefined}
+                    className="scroll-mt-4 space-y-5"
                   >
-                    {q}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ) : (
-          <ol className="space-y-8" aria-live="polite">
-            {turns.map((turn, i) => (
-              <li
-                key={turn.key}
-                ref={i === turns.length - 1 ? last : undefined}
-                className="scroll-mt-4 space-y-3"
-              >
-                <p
-                  {...direction(turn.question)}
-                  className="ms-auto w-fit max-w-[85%] rounded-2xl bg-brand px-4 py-2.5 leading-7 break-words text-white"
-                >
-                  {turn.question}
-                </p>
-                {turn.answer && (
-                  <AnswerCard
-                    answer={turn.answer}
-                    lang={lang}
-                    onCountry={
-                      i === turns.length - 1
-                        ? (c) => {
-                            setCountry(c);
-                            run(turn.question, turn.key, c);
-                          }
-                        : undefined
-                    }
-                  />
-                )}
-                {turn.error && (
-                  <div role="alert" className="rounded-2xl border border-line bg-card p-4">
-                    <p>{t.errors[turn.error]}</p>
-                    <button
-                      type="button"
-                      onClick={() => run(turn.question, turn.key)}
-                      className="mt-1 min-h-11 cursor-pointer font-medium text-brand underline underline-offset-4"
-                    >
-                      {t.retry}
-                    </button>
-                  </div>
-                )}
-                {!turn.answer && !turn.error && (
-                  <p className="flex items-center gap-2 text-soft">
-                    <span className="dot size-2 rounded-full bg-brand" aria-hidden />
-                    {t.thinking}
-                  </p>
-                )}
-              </li>
-            ))}
-          </ol>
-        )}
-      </main>
-
-      <form onSubmit={submit} className="sticky bottom-0 bg-paper pt-2 pb-4">
-        <div className="rounded-2xl border border-line bg-card p-2 focus-within:border-brand">
-          <textarea
-            rows={2}
-            maxLength={1000}
-            value={draft}
-            dir={draft ? direction(draft).dir : undefined}
-            aria-label={t.placeholder}
-            placeholder={t.placeholder}
-            onChange={(e) => setDraft(e.target.value)}
-            onKeyDown={onKey}
-            className="block w-full resize-none bg-transparent px-2 py-1.5 leading-7 placeholder:text-soft"
-          />
-          <div className="flex items-center justify-between gap-2">
-            <label className="flex items-center gap-1 px-2 text-sm text-soft">
-              {t.country}
-              <select
-                value={country ?? ""}
-                onChange={(e) => setCountry((e.target.value || null) as Country | null)}
-                className="min-h-11 cursor-pointer rounded-lg bg-transparent px-1 font-medium text-ink"
-              >
-                <option value="">{t.anyCountry}</option>
-                {(Object.keys(t.countries) as Country[]).map((c) => (
-                  <option key={c} value={c}>
-                    {t.countries[c]}
-                  </option>
+                    <div className="ms-auto w-fit max-w-[85%]">
+                      <p className="mb-1.5 px-4 text-end text-sm text-soft">{t.you}</p>
+                      <p
+                        {...direction(turn.question)}
+                        className="rounded-[1.6rem] bg-mint px-5 py-3 leading-7 break-words text-deep"
+                      >
+                        {turn.question}
+                      </p>
+                    </div>
+                    {turn.answer || turn.error ? (
+                      <div className="grid grid-cols-[2.25rem_1fr] gap-x-2.5">
+                        <p className="col-start-2 mb-1.5 text-sm text-soft">{t.name}</p>
+                        <span className="col-start-1 grid size-9 place-items-center rounded-full bg-[#0b2338]">
+                          <Mark className="mark-small size-5" />
+                        </span>
+                        <div className="min-w-0">
+                          {turn.answer && (
+                            <AnswerCard
+                              answer={turn.answer}
+                              lang={lang}
+                              onCountry={
+                                i === turns.length - 1
+                                  ? (c) => {
+                                      setCountry(c);
+                                      run(turn.question, turn.key, c);
+                                    }
+                                  : undefined
+                              }
+                            />
+                          )}
+                          {turn.error && (
+                            <div role="alert" className="glass rounded-3xl p-4 sm:p-5">
+                              <p>{t.errors[turn.error]}</p>
+                              <button
+                                type="button"
+                                onClick={() => run(turn.question, turn.key)}
+                                className="mt-3 min-h-11 cursor-pointer rounded-full bg-white/10 px-5 font-medium hover:bg-mint hover:text-deep"
+                              >
+                                {t.retry}
+                              </button>
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    ) : (
+                      <div className="flex flex-col items-center gap-5 py-10">
+                        <Mark className="mark breathe size-24" />
+                        <p className="text-soft">{t.thinking}</p>
+                      </div>
+                    )}
+                  </li>
                 ))}
-              </select>
-            </label>
+              </ol>
+            </>
+          )}
+        </main>
+
+        <form
+          onSubmit={submit}
+          className="sticky bottom-0 bg-linear-to-t from-night from-75% to-transparent pt-8 pb-4"
+        >
+          <label className="mb-1 flex w-fit items-center gap-1.5 ps-3 text-sm text-soft">
+            <MapPin aria-hidden className="size-4" />
+            {t.country}
+            <select
+              value={country ?? ""}
+              onChange={(e) => setCountry((e.target.value || null) as Country | null)}
+              className="min-h-11 cursor-pointer rounded-lg bg-transparent px-1 font-medium text-ink [&>option]:bg-[#0c1a15]"
+            >
+              <option value="">{t.anyCountry}</option>
+              {(Object.keys(t.countries) as Country[]).map((c) => (
+                <option key={c} value={c}>
+                  {t.countries[c]}
+                </option>
+              ))}
+            </select>
+          </label>
+          <div className="flex items-end gap-3">
+            <textarea
+              rows={1}
+              maxLength={1000}
+              value={draft}
+              dir={draft ? direction(draft).dir : undefined}
+              aria-label={t.placeholder}
+              placeholder={t.placeholder}
+              onChange={(e) => setDraft(e.target.value)}
+              onKeyDown={onKey}
+              className="field-sizing-content max-h-40 min-h-14 min-w-0 flex-1 resize-none rounded-[1.75rem] bg-[#18211d] px-5 py-3.5 leading-7 ring-1 ring-line placeholder:text-soft focus:ring-mint"
+            />
             <button
               type="submit"
+              aria-label={t.send}
+              title={t.send}
               disabled={pending || draft.trim().length < 2}
-              className="min-h-11 cursor-pointer rounded-xl bg-brand px-5 font-medium text-white hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+              className="orb grid size-14 shrink-0 cursor-pointer place-items-center rounded-full text-deep hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50"
             >
-              {t.send}
+              <ChevronsUp aria-hidden className="size-6" />
             </button>
           </div>
-        </div>
-      </form>
-    </div>
+        </form>
+      </div>
+    </>
   );
 }

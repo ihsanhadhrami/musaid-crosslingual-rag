@@ -3,10 +3,12 @@ import type { AskError, Country, Status } from "./api";
 export type Lang = "ar" | "en";
 
 interface Strings {
-  tagline: string;
+  name: string;
+  you: string;
+  newChat: string;
+  greeting: string;
   intro: string;
   demo: string;
-  try: string;
   placeholder: string;
   send: string;
   thinking: string;
@@ -26,10 +28,12 @@ interface Strings {
 
 export const STRINGS: Record<Lang, Strings> = {
   ar: {
-    tagline: "دعم سهلة باي",
-    intro: "اسأل بالفصحى أو بلهجتك أو بالإنجليزية.",
+    name: "مساعد",
+    you: "أنت",
+    newChat: "محادثة جديدة",
+    greeting: "كيف نقدر نساعدك؟",
+    intro: "اسأل عن سهلة باي بالفصحى أو بلهجتك أو بالإنجليزية.",
     demo: "عرض تجريبي لشركة خيالية. الإجابات من مركز مساعدة مكتوب بالإنجليزية، ويظهر النص الأصلي مع كل إجابة. لا تكتب بيانات شخصية.",
-    try: "جرّب سؤالاً",
     placeholder: "اكتب سؤالك",
     send: "إرسال",
     thinking: "أبحث في مركز المساعدة",
@@ -51,10 +55,12 @@ export const STRINGS: Record<Lang, Strings> = {
     other: "English",
   },
   en: {
-    tagline: "Sahla Pay support",
-    intro: "Ask in English, Arabic or your own dialect.",
+    name: "Musaid",
+    you: "You",
+    newChat: "New chat",
+    greeting: "How can we help?",
+    intro: "Ask about Sahla Pay in English, Arabic or your own dialect.",
     demo: "A demo for a fictional company. Answers come from an English help center, and the source text is shown with each one. Don't enter personal data.",
-    try: "Try a question",
     placeholder: "Type your question",
     send: "Send",
     thinking: "Searching the help center",
@@ -79,10 +85,10 @@ export const STRINGS: Record<Lang, Strings> = {
 
 /** Gulf, Egyptian, English and an ambiguous one that should trigger a clarifying question. */
 export const EXAMPLES = [
-  "ضاع كرتي وأنا في الرياض، وش أسوي؟",
-  "ابني عنده ١٧ سنة واحنا في مصر، ينفع يفتح حساب؟",
-  "How long do I have to dispute a card payment in the UAE?",
-  "كم الحد اليومي للتحويل؟",
-];
+  { topic: { ar: "البطاقات", en: "Cards" }, icon: "card", question: "ضاع كرتي وأنا في الرياض، وش أسوي؟" },
+  { topic: { ar: "الحساب", en: "Account" }, icon: "account", question: "ابني عنده ١٧ سنة واحنا في مصر، ينفع يفتح حساب؟" },
+  { topic: { ar: "الاعتراضات", en: "Disputes" }, icon: "dispute", question: "How long do I have to dispute a card payment in the UAE?" },
+  { topic: { ar: "التحويلات", en: "Transfers" }, icon: "transfer", question: "كم الحد اليومي للتحويل؟" },
+] as const;
 
 export const isArabic = (text: string) => /[ء-ي]/.test(text);

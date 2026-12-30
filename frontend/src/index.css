@@ -1,27 +1,29 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "IBM Plex Sans Arabic", system-ui, sans-serif;
-  --color-paper: #f5f6f1;
-  --color-card: #ffffff;
-  --color-line: #d9ddd2;
-  --color-ink: #17231f;
-  --color-soft: #55635c;
-  --color-brand: #0b5f4a;
-  --color-brand-soft: #e2eee8;
-  --color-ask: #7a4a00;
-  --color-ask-soft: #fbedcf;
-  --color-hand: #2f4a78;
-  --color-hand-soft: #e3e9f4;
+  --font-sans: "DM Sans Variable", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-display: "Anton", "Lalezar", "IBM Plex Sans Arabic", sans-serif;
+  --color-night: #020a07;
+  --color-ink: #f1f7f4;
+  --color-soft: #a0b3ab;
+  --color-line: rgb(255 255 255 / 0.1);
+  --color-mint: #2ee6a8;
+  --color-deep: #04130d;
+  --color-ask: #ffd48a;
+  --color-hand: #a9c8ff;
 }
 
+/* The light comes from the top corner at the end of the reading direction. */
+:root { color-scheme: dark; --light: 100%; --lit-edge: to bottom left; }
+:root[dir="rtl"] { --light: 0%; --lit-edge: to bottom right; }
+
 body {
-  background: var(--color-paper);
+  background: var(--color-night);
   color: var(--color-ink);
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-brand);
+  outline: 2px solid var(--color-mint);
   outline-offset: 2px;
 }
 
@@ -30,15 +32,48 @@ textarea:focus-visible {
   outline: none;
 }
 
+.aurora {
+  background:
+    radial-gradient(38rem 30rem at var(--light) 0%, rgb(46 230 168 / 0.42), transparent 70%),
+    radial-gradient(60rem 52rem at var(--light) 12%, rgb(11 110 80 / 0.5), transparent 72%);
+  transition: opacity 0.8s ease;
+}
+
+.glass {
+  position: relative;
+  background: linear-gradient(var(--lit-edge), rgb(74 150 120 / 0.24), rgb(255 255 255 / 0.055) 55%);
+}
+.glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  background: linear-gradient(var(--lit-edge), rgb(120 240 195 / 0.65), rgb(255 255 255 / 0.1) 45%);
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+
+.orb {
+  background: linear-gradient(#5ff5c4, #17a877);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.55), 0 6px 24px rgb(46 230 168 / 0.3);
+}
+
+.mark { filter: drop-shadow(0 0 6px rgb(70 170 255 / 0.9)) drop-shadow(0 0 22px rgb(40 120 255 / 0.65)); }
+.mark-small { filter: drop-shadow(0 0 4px rgb(70 170 255 / 0.8)); }
+
+@keyframes breathe { 50% { opacity: 0.55; transform: scale(0.94); } }
+.breathe { animation: breathe 1.8s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .breathe { animation: none; }
+  .aurora { transition: none; }
+}
+
 /* English source passages, rendered from the KB's markdown */
-.passage { font-size: 0.875rem; line-height: 1.6; }
+.passage { font-size: 0.875rem; line-height: 1.6; color: #d3dfd9; }
 .passage > * + * { margin-top: 0.6rem; }
-.passage h2, .passage h3 { font-weight: 600; }
+.passage h2, .passage h3, .passage strong { font-weight: 600; color: var(--color-ink); }
 .passage ul { list-style: disc; padding-inline-start: 1.2rem; }
 .passage ol { list-style: decimal; padding-inline-start: 1.2rem; }
 .passage table { display: block; overflow-x: auto; border-collapse: collapse; }
 .passage th, .passage td { border: 1px solid var(--color-line); padding: 0.3rem 0.6rem; text-align: start; }
-
-@keyframes pulse-dot { 50% { opacity: 0.25; } }
-.dot { animation: pulse-dot 1.2s ease-in-out infinite; }
-@media (prefers-reduced-motion: reduce) { .dot { animation: none; } }
