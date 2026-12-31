@@ -328,3 +328,26 @@ The same inspection found three content problems, fixed in the articles: a repea
 **Consequences:**
 - The gate can't see a change in DeepSeek itself, because CI never calls it.
 - The gate queries are dev queries, so the gate shows regressions, not quality.
+
+## ADR-017: What runs on the test set, chosen on dev
+
+**Status:** Accepted (2026-12-31), committed before any test run
+
+**Context:** The spec asks for the top 3 dev configurations to run once on the locked test set, and its definition of done asks for at least 8 configurations in the test table. All 16 dev configurations and BM25 on the raw query are scored on the corrected labels (146 dev queries).
+
+**Decision:**
+- **The top 3 are picked by dev recall@10**, the primary metric:
+
+| Configuration | Recall@5 | Recall@10 | MRR@10 | Seconds per query (laptop CPU) |
+|---|---|---|---|---|
+| `dense_bge_m3_translated_glossary_metadata` (#9b) | 0.759 | **0.861** | 0.841 | 0.7 |
+| `multiquery_fusion_rerank_translated_glossary_metadata` (#9a) | **0.782** | 0.851 | **0.878** | about 100 |
+| `dense_bge_m3_translated_glossary` (#8b) | 0.722 | 0.835 | 0.829 | 0.7 |
+
+- **Five reference rows run with them**, to show where the gain comes from. None of them can become production because of its test score: `bm25_raw`, `dense_bge_m3_raw`, `bm25_translated`, `hybrid_translated` and `dense_bge_m3_translated` (5a).
+- **#9b is the production candidate.** It has the best dev recall@10. #9a is about even with it but far too slow on this hardware.
+- **Test confirms the choice; it doesn't remake it.** The two main comparisons are #9b against `dense_bge_m3_raw` and #9b against 5a, on recall@10 with the paired randomization test. All other p-values are exploratory and uncorrected.
+- **English check:** if #9b's English recall@10 on test is more than 0.02 below `dense_bge_m3_raw`, it doesn't go to production without a new ADR.
+- Each configuration runs once. A run is repeated only if it crashes or a bug is found, and that is reported.
+
+**Glossary overlap, measured first** (`python -m musaid.glossary.overlap`): the same author drafted the queries and the glossary, and it shows. 81% of the Arabic-script dev queries and 71% of the test ones contain a glossary form word for word; 36% and 29% contain a form of two or more words. On dev the glossary prompt alone gives no measurable gain in either group (#8b against 5a: +0.009 with overlap, p = 0.52; −0.017 without, n = 20, p = 1.00). Any glossary gain on test has to be read with this overlap in mind.

@@ -1,6 +1,7 @@
 """Glossary validation rules, and the committed glossary must build cleanly."""
 
 from musaid.glossary.build import ROOT, build, check_glossary, fold_arabic
+from musaid.glossary.overlap import form_pattern, matches
 
 KB = "You can request a refund. Refund fees are listed below. Your balance updates."
 
@@ -85,3 +86,12 @@ def test_committed_glossary_is_clean_and_current():
     assert path.read_text(encoding="utf-8") == content, (
         "glossary.jsonl is stale: run `uv run python -m musaid.glossary.build`"
     )
+
+
+def test_overlap_matches_whole_words_with_attached_prefixes():
+    forms = {f: form_pattern(f) for f in ["رسوم", "استرداد المبلغ"]}
+    assert matches("كم الرسوم؟", forms) == ["رسوم"]
+    assert matches("وبالرسوم", forms) == ["رسوم"]
+    assert matches("المرسوم", forms) == []
+    assert matches("أريد إسترداد المبلغ", forms) == ["استرداد المبلغ"]
+    assert matches("استرداد مبلغ", forms) == []
