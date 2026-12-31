@@ -30,8 +30,8 @@ class Settings(BaseSettings):
     musaid_root: str = ""  # folder that holds data/; default: the repository
     musaid_store: Literal["memory", "pgvector"] = "memory"
     musaid_generator: str = "deepseek-flash"
-    musaid_translation_prompt: str = "v1"
-    musaid_metadata_filter: bool = False
+    musaid_translation_prompt: str = "v2-glossary"
+    musaid_metadata_filter: bool = True
     musaid_rate_per_minute: int = 10
     musaid_daily_usd: float = 1.0
     musaid_behind_proxy: bool = False

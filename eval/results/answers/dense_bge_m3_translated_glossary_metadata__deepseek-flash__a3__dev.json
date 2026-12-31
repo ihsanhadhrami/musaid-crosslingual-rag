@@ -1,0 +1,1811 @@
+{
+ "name": "dense_bge_m3_translated_glossary_metadata__deepseek-flash__a3__dev",
+ "retrieval_config": "dense_bge_m3_translated_glossary_metadata",
+ "generator": "deepseek-flash",
+ "judge": "deepseek-v4-pro",
+ "prompt_version": "a3",
+ "top_k": 5,
+ "split": "dev",
+ "created": "2026-12-31T11:24:22+00:00",
+ "git": "83c2b1a",
+ "metrics": {
+  "n": 166,
+  "n_answer": 133,
+  "n_clarify": 13,
+  "n_escalate": 20,
+  "answered": 0.985,
+  "false_escalation": 0.0075,
+  "unnecessary_clarification": 0.0075,
+  "clarification_accuracy": 1.0,
+  "refusal_accuracy": 0.8,
+  "language_match": 1.0,
+  "gold_shown": 0.9618,
+  "gold_cited": 0.9618,
+  "critical_fact_fidelity": 0.9279,
+  "critical_facts_checked": 111,
+  "critical_facts_total": 118,
+  "numbers_grounded": 1.0,
+  "judge_n": 131,
+  "judge_faithful": 1.0,
+  "judge_correct": 0.9466,
+  "end_to_end_correct": 0.9323
+ },
+ "by_variety": {
+  "code_switched": {
+   "n": 25,
+   "n_answer": 22,
+   "n_clarify": 1,
+   "n_escalate": 2,
+   "answered": 0.9545,
+   "false_escalation": 0.0,
+   "unnecessary_clarification": 0.0455,
+   "clarification_accuracy": 1.0,
+   "refusal_accuracy": 0.5,
+   "language_match": 1.0,
+   "gold_shown": 1.0,
+   "gold_cited": 1.0,
+   "critical_fact_fidelity": 1.0,
+   "critical_facts_checked": 17,
+   "critical_facts_total": 18,
+   "numbers_grounded": 1.0,
+   "judge_n": 21,
+   "judge_faithful": 1.0,
+   "judge_correct": 0.9524,
+   "end_to_end_correct": 0.9091
+  },
+  "egyptian": {
+   "n": 26,
+   "n_answer": 21,
+   "n_clarify": 2,
+   "n_escalate": 3,
+   "answered": 1.0,
+   "false_escalation": 0.0,
+   "unnecessary_clarification": 0.0,
+   "clarification_accuracy": 1.0,
+   "refusal_accuracy": 0.6667,
+   "language_match": 1.0,
+   "gold_shown": 1.0,
+   "gold_cited": 1.0,
+   "critical_fact_fidelity": 1.0,
+   "critical_facts_checked": 19,
+   "critical_facts_total": 20,
+   "numbers_grounded": 1.0,
+   "judge_n": 21,
+   "judge_faithful": 1.0,
+   "judge_correct": 1.0,
+   "end_to_end_correct": 1.0
+  },
+  "english": {
+   "n": 45,
+   "n_answer": 33,
+   "n_clarify": 5,
+   "n_escalate": 7,
+   "answered": 1.0,
+   "false_escalation": 0.0,
+   "unnecessary_clarification": 0.0,
+   "clarification_accuracy": 1.0,
+   "refusal_accuracy": 0.8571,
+   "language_match": 1.0,
+   "gold_shown": 0.9394,
+   "gold_cited": 0.9394,
+   "critical_fact_fidelity": 0.8333,
+   "critical_facts_checked": 24,
+   "critical_facts_total": 25,
+   "numbers_grounded": 1.0,
+   "judge_n": 33,
+   "judge_faithful": 1.0,
+   "judge_correct": 0.9394,
+   "end_to_end_correct": 0.9394
+  },
+  "gulf": {
+   "n": 34,
+   "n_answer": 27,
+   "n_clarify": 3,
+   "n_escalate": 4,
+   "answered": 1.0,
+   "false_escalation": 0.0,
+   "unnecessary_clarification": 0.0,
+   "clarification_accuracy": 1.0,
+   "refusal_accuracy": 0.75,
+   "language_match": 1.0,
+   "gold_shown": 0.963,
+   "gold_cited": 0.963,
+   "critical_fact_fidelity": 0.92,
+   "critical_facts_checked": 25,
+   "critical_facts_total": 26,
+   "numbers_grounded": 1.0,
+   "judge_n": 27,
+   "judge_faithful": 1.0,
+   "judge_correct": 0.963,
+   "end_to_end_correct": 0.963
+  },
+  "msa": {
+   "n": 36,
+   "n_answer": 30,
+   "n_clarify": 2,
+   "n_escalate": 4,
+   "answered": 0.9667,
+   "false_escalation": 0.0333,
+   "unnecessary_clarification": 0.0,
+   "clarification_accuracy": 1.0,
+   "refusal_accuracy": 1.0,
+   "language_match": 1.0,
+   "gold_shown": 0.931,
+   "gold_cited": 0.931,
+   "critical_fact_fidelity": 0.9231,
+   "critical_facts_checked": 26,
+   "critical_facts_total": 29,
+   "numbers_grounded": 1.0,
+   "judge_n": 29,
+   "judge_faithful": 1.0,
+   "judge_correct": 0.8966,
+   "end_to_end_correct": 0.8667
+  }
+ },
+ "operational": {
+  "english": {
+   "generation_p50_ms": 554.7,
+   "generation_p95_ms": 871.5,
+   "generation_usd_per_1k": 0.1284,
+   "second_call": 0.0
+  },
+  "arabic": {
+   "generation_p50_ms": 762.0,
+   "generation_p95_ms": 1161.3,
+   "generation_usd_per_1k": 0.1681,
+   "second_call": 0.0
+  }
+ },
+ "escalation_curve": [
+  {
+   "threshold": 0.0,
+   "wrong_answer_rate": 0.0663,
+   "unnecessary_escalation_rate": 0.0075
+  },
+  {
+   "threshold": 0.5953,
+   "wrong_answer_rate": 0.0663,
+   "unnecessary_escalation_rate": 0.0075
+  },
+  {
+   "threshold": 0.6175,
+   "wrong_answer_rate": 0.0602,
+   "unnecessary_escalation_rate": 0.0451
+  },
+  {
+   "threshold": 0.6365,
+   "wrong_answer_rate": 0.0542,
+   "unnecessary_escalation_rate": 0.0827
+  },
+  {
+   "threshold": 0.6647,
+   "wrong_answer_rate": 0.0422,
+   "unnecessary_escalation_rate": 0.1429
+  },
+  {
+   "threshold": 0.6763,
+   "wrong_answer_rate": 0.0361,
+   "unnecessary_escalation_rate": 0.1805
+  },
+  {
+   "threshold": 0.6949,
+   "wrong_answer_rate": 0.0241,
+   "unnecessary_escalation_rate": 0.2406
+  },
+  {
+   "threshold": 0.7005,
+   "wrong_answer_rate": 0.0241,
+   "unnecessary_escalation_rate": 0.3008
+  },
+  {
+   "threshold": 0.712,
+   "wrong_answer_rate": 0.0181,
+   "unnecessary_escalation_rate": 0.3534
+  },
+  {
+   "threshold": 0.7177,
+   "wrong_answer_rate": 0.0181,
+   "unnecessary_escalation_rate": 0.406
+  },
+  {
+   "threshold": 0.7247,
+   "wrong_answer_rate": 0.012,
+   "unnecessary_escalation_rate": 0.4586
+  },
+  {
+   "threshold": 0.7279,
+   "wrong_answer_rate": 0.012,
+   "unnecessary_escalation_rate": 0.5113
+  },
+  {
+   "threshold": 0.7358,
+   "wrong_answer_rate": 0.006,
+   "unnecessary_escalation_rate": 0.5714
+  },
+  {
+   "threshold": 0.7451,
+   "wrong_answer_rate": 0.006,
+   "unnecessary_escalation_rate": 0.6316
+  },
+  {
+   "threshold": 0.7537,
+   "wrong_answer_rate": 0.006,
+   "unnecessary_escalation_rate": 0.6617
+  },
+  {
+   "threshold": 0.7595,
+   "wrong_answer_rate": 0.006,
+   "unnecessary_escalation_rate": 0.6917
+  }
+ ],
+ "per_query": {
+  "q-0007": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {
+    "3 business days": true
+   },
+   "unsupported_numbers": []
+  },
+  "q-0008": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {
+    "3 business days": true
+   },
+   "unsupported_numbers": []
+  },
+  "q-0009": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {
+    "3 business days": true
+   },
+   "unsupported_numbers": []
+  },
+  "q-0010": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {
+    "3 business days": true
+   },
+   "unsupported_numbers": []
+  },
+  "q-0011": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {
+    "3 business days": true
+   },
+   "unsupported_numbers": []
+  },
+  "q-0013": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {
+    "SAR 20,000": true
+   },
+   "unsupported_numbers": []
+  },
+  "q-0014": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {
+    "SAR 20,000": true
+   },
+   "unsupported_numbers": []
+  },
+  "q-0015": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {
+    "SAR 20,000": true
+   },
+   "unsupported_numbers": []
+  },
+  "q-0016": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {
+    "SAR 20,000": true
+   },
+   "unsupported_numbers": []
+  },
+  "q-0017": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {
+    "SAR 20,000": true
+   },
+   "unsupported_numbers": []
+  },
+  "q-0019": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {
+    "Card not received": true
+   },
+   "unsupported_numbers": []
+  },
+  "q-0020": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {
+    "Card not received": true
+   },
+   "unsupported_numbers": []
+  },
+  "q-0021": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {
+    "Card not received": true
+   },
+   "unsupported_numbers": []
+  },
+  "q-0022": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {
+    "Card not received": true
+   },
+   "unsupported_numbers": []
+  },
+  "q-0023": {
+   "expected": "answer",
+   "status": "clarify",
+   "language_match": true
+  },
+  "q-0037": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {
+    "16": true,
+    "21": true
+   },
+   "unsupported_numbers": []
+  },
+  "q-0038": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {
+    "16": true,
+    "21": true
+   },
+   "unsupported_numbers": []
+  },
+  "q-0039": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {
+    "16": true,
+    "21": true
+   },
+   "unsupported_numbers": []
+  },
+  "q-0040": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {
+    "16": true,
+    "21": true
+   },
+   "unsupported_numbers": []
+  },
+  "q-0041": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {
+    "16": true,
+    "21": true
+   },
+   "unsupported_numbers": []
+  },
+  "q-0067": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {
+    "1.5%": true,
+    "SAR 15": true
+   },
+   "unsupported_numbers": []
+  },
+  "q-0068": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {
+    "1.5%": true,
+    "SAR 15": true
+   },
+   "unsupported_numbers": []
+  },
+  "q-0069": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {
+    "1.5%": true,
+    "SAR 15": true
+   },
+   "unsupported_numbers": []
+  },
+  "q-0070": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {
+    "1.5%": true,
+    "SAR 15": true
+   },
+   "unsupported_numbers": []
+  },
+  "q-0071": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {
+    "1.5%": true,
+    "SAR 15": true
+   },
+   "unsupported_numbers": []
+  },
+  "q-0085": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": false,
+   "gold_cited": false,
+   "facts": {
+    "2 calendar days": false,
+    "I didn't make this": false
+   },
+   "unsupported_numbers": []
+  },
+  "q-0086": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {
+    "2 calendar days": true,
+    "I didn't make this": true
+   },
+   "unsupported_numbers": []
+  },
+  "q-0087": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": false,
+   "gold_cited": false,
+   "facts": {
+    "2 calendar days": false,
+    "I didn't make this": false
+   },
+   "unsupported_numbers": []
+  },
+  "q-0088": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {
+    "2 calendar days": true,
+    "I didn't make this": true
+   },
+   "unsupported_numbers": []
+  },
+  "q-0089": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {
+    "2 calendar days": true,
+    "I didn't make this": true
+   },
+   "unsupported_numbers": []
+  },
+  "q-0103": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {
+    "7 business days": true
+   },
+   "unsupported_numbers": []
+  },
+  "q-0104": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {
+    "7 business days": true
+   },
+   "unsupported_numbers": []
+  },
+  "q-0105": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {
+    "7 business days": true
+   },
+   "unsupported_numbers": []
+  },
+  "q-0106": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {
+    "7 business days": true
+   },
+   "unsupported_numbers": []
+  },
+  "q-0107": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {
+    "7 business days": true
+   },
+   "unsupported_numbers": []
+  },
+  "q-0109": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {
+    "AED 500": true
+   },
+   "unsupported_numbers": []
+  },
+  "q-0110": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {
+    "AED 500": true
+   },
+   "unsupported_numbers": []
+  },
+  "q-0111": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {
+    "AED 500": true
+   },
+   "unsupported_numbers": []
+  },
+  "q-0112": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {
+    "AED 500": true
+   },
+   "unsupported_numbers": []
+  },
+  "q-0113": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {
+    "AED 500": true
+   },
+   "unsupported_numbers": []
+  },
+  "q-0115": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {
+    "I didn't receive it": true
+   },
+   "unsupported_numbers": []
+  },
+  "q-0116": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {
+    "I didn't receive it": true
+   },
+   "unsupported_numbers": []
+  },
+  "q-0117": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {
+    "I didn't receive it": true
+   },
+   "unsupported_numbers": []
+  },
+  "q-0118": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {
+    "I didn't receive it": true
+   },
+   "unsupported_numbers": []
+  },
+  "q-0119": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {
+    "I didn't receive it": true
+   },
+   "unsupported_numbers": []
+  },
+  "q-0121": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {
+    "45 calendar days": true
+   },
+   "unsupported_numbers": []
+  },
+  "q-0122": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {
+    "45 calendar days": true
+   },
+   "unsupported_numbers": []
+  },
+  "q-0123": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {
+    "45 calendar days": true
+   },
+   "unsupported_numbers": []
+  },
+  "q-0124": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {
+    "45 calendar days": true
+   },
+   "unsupported_numbers": []
+  },
+  "q-0125": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {
+    "45 calendar days": true
+   },
+   "unsupported_numbers": []
+  },
+  "q-0133": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {
+    "not an unauthorized transaction": null
+   },
+   "unsupported_numbers": []
+  },
+  "q-0134": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {
+    "not an unauthorized transaction": null
+   },
+   "unsupported_numbers": []
+  },
+  "q-0135": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {
+    "not an unauthorized transaction": null
+   },
+   "unsupported_numbers": []
+  },
+  "q-0136": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {
+    "not an unauthorized transaction": null
+   },
+   "unsupported_numbers": []
+  },
+  "q-0137": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {
+    "not an unauthorized transaction": null
+   },
+   "unsupported_numbers": []
+  },
+  "q-0145": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {},
+   "unsupported_numbers": []
+  },
+  "q-0146": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {},
+   "unsupported_numbers": []
+  },
+  "q-0147": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {},
+   "unsupported_numbers": []
+  },
+  "q-0148": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {},
+   "unsupported_numbers": []
+  },
+  "q-0149": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {},
+   "unsupported_numbers": []
+  },
+  "q-0175": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {},
+   "unsupported_numbers": []
+  },
+  "q-0176": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {},
+   "unsupported_numbers": []
+  },
+  "q-0177": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {},
+   "unsupported_numbers": []
+  },
+  "q-0178": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {},
+   "unsupported_numbers": []
+  },
+  "q-0179": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {},
+   "unsupported_numbers": []
+  },
+  "q-0187": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {
+    "EGP 15,000": true
+   },
+   "unsupported_numbers": []
+  },
+  "q-0188": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {
+    "EGP 15,000": true
+   },
+   "unsupported_numbers": []
+  },
+  "q-0189": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {
+    "EGP 15,000": true
+   },
+   "unsupported_numbers": []
+  },
+  "q-0190": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {
+    "EGP 15,000": true
+   },
+   "unsupported_numbers": []
+  },
+  "q-0191": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {
+    "EGP 15,000": true
+   },
+   "unsupported_numbers": []
+  },
+  "q-0211": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {
+    "1 business day": true
+   },
+   "unsupported_numbers": []
+  },
+  "q-0212": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {
+    "1 business day": true
+   },
+   "unsupported_numbers": []
+  },
+  "q-0213": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {
+    "1 business day": true
+   },
+   "unsupported_numbers": []
+  },
+  "q-0214": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {
+    "1 business day": true
+   },
+   "unsupported_numbers": []
+  },
+  "q-0215": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {
+    "1 business day": true
+   },
+   "unsupported_numbers": []
+  },
+  "q-0217": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": false,
+   "gold_cited": false,
+   "facts": {
+    "AED 10 per month": false,
+    "12 months": false
+   },
+   "unsupported_numbers": []
+  },
+  "q-0218": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": false,
+   "gold_cited": false,
+   "facts": {
+    "AED 10 per month": false,
+    "12 months": false
+   },
+   "unsupported_numbers": []
+  },
+  "q-0219": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {
+    "AED 10 per month": true,
+    "12 months": true
+   },
+   "unsupported_numbers": []
+  },
+  "q-0220": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {
+    "AED 10 per month": true,
+    "12 months": true
+   },
+   "unsupported_numbers": []
+  },
+  "q-0221": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {
+    "AED 10 per month": true,
+    "12 months": true
+   },
+   "unsupported_numbers": []
+  },
+  "q-0241": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {},
+   "unsupported_numbers": []
+  },
+  "q-0243": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {
+    "I no longer have this number": true
+   },
+   "unsupported_numbers": []
+  },
+  "q-0244": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {},
+   "unsupported_numbers": []
+  },
+  "q-0249": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {
+    "3 bank accounts": true
+   },
+   "unsupported_numbers": []
+  },
+  "q-0251": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {},
+   "unsupported_numbers": []
+  },
+  "q-0253": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {
+    "EGP 2": true
+   },
+   "unsupported_numbers": []
+  },
+  "q-0256": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {
+    "1.5%": true
+   },
+   "unsupported_numbers": []
+  },
+  "q-0262": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {
+    "30 calendar days": true
+   },
+   "unsupported_numbers": []
+  },
+  "q-0264": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {},
+   "unsupported_numbers": []
+  },
+  "q-0266": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {},
+   "unsupported_numbers": []
+  },
+  "q-0267": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {},
+   "unsupported_numbers": []
+  },
+  "q-0272": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {},
+   "unsupported_numbers": []
+  },
+  "q-0273": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {},
+   "unsupported_numbers": []
+  },
+  "q-0274": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {
+    "AED 50": true
+   },
+   "unsupported_numbers": []
+  },
+  "q-0276": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {
+    "5 minutes": true
+   },
+   "unsupported_numbers": []
+  },
+  "q-0280": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {
+    "Show PIN": true
+   },
+   "unsupported_numbers": []
+  },
+  "q-0285": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {
+    "30 calendar days": true
+   },
+   "unsupported_numbers": []
+  },
+  "q-0287": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {},
+   "unsupported_numbers": []
+  },
+  "q-0288": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {
+    "Trusted devices": true
+   },
+   "unsupported_numbers": []
+  },
+  "q-0290": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {},
+   "unsupported_numbers": []
+  },
+  "q-0293": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {},
+   "unsupported_numbers": []
+  },
+  "q-0295": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {},
+   "unsupported_numbers": []
+  },
+  "q-0296": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {},
+   "unsupported_numbers": []
+  },
+  "q-0297": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {
+    "Make a complaint": true
+   },
+   "unsupported_numbers": []
+  },
+  "q-0298": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {
+    "10 years": true
+   },
+   "unsupported_numbers": []
+  },
+  "q-0301": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {},
+   "unsupported_numbers": []
+  },
+  "q-0309": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {
+    "Monday to Friday": true
+   },
+   "unsupported_numbers": []
+  },
+  "q-0310": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {
+    "Get a virtual card": true
+   },
+   "unsupported_numbers": []
+  },
+  "q-0313": {
+   "expected": "answer",
+   "status": "escalate",
+   "language_match": true
+  },
+  "q-0314": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {},
+   "unsupported_numbers": []
+  },
+  "q-0316": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {
+    "1 business day": true
+   },
+   "unsupported_numbers": []
+  },
+  "q-0317": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {},
+   "unsupported_numbers": []
+  },
+  "q-0320": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {},
+   "unsupported_numbers": []
+  },
+  "q-0323": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {},
+   "unsupported_numbers": []
+  },
+  "q-0326": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {},
+   "unsupported_numbers": []
+  },
+  "q-0327": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {
+    "AED 75,000": true
+   },
+   "unsupported_numbers": []
+  },
+  "q-0335": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {},
+   "unsupported_numbers": []
+  },
+  "q-0336": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {
+    "EGP 50,000": true
+   },
+   "unsupported_numbers": []
+  },
+  "q-0337": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {
+    "IBAN": true
+   },
+   "unsupported_numbers": []
+  },
+  "q-0338": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {
+    "0.5%": true,
+    "EGP 5": true,
+    "EGP 20": true
+   },
+   "unsupported_numbers": []
+  },
+  "q-0339": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {},
+   "unsupported_numbers": []
+  },
+  "q-0340": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {
+    "2 times": true
+   },
+   "unsupported_numbers": []
+  },
+  "q-0342": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {
+    "1 business day": true
+   },
+   "unsupported_numbers": []
+  },
+  "q-0347": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {
+    "AED 500": true
+   },
+   "unsupported_numbers": []
+  },
+  "q-0348": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": false,
+   "gold_cited": false,
+   "facts": {
+    "gross negligence": null
+   },
+   "unsupported_numbers": []
+  },
+  "q-0352": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {},
+   "unsupported_numbers": []
+  },
+  "q-0354": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {
+    "not available yet": null
+   },
+   "unsupported_numbers": []
+  },
+  "q-0356": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {
+    "first 2 withdrawals": true
+   },
+   "unsupported_numbers": []
+  },
+  "q-0359": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {
+    "Arrange delivery": true
+   },
+   "unsupported_numbers": []
+  },
+  "q-0364": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {},
+   "unsupported_numbers": []
+  },
+  "q-0365": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {},
+   "unsupported_numbers": []
+  },
+  "q-0366": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {},
+   "unsupported_numbers": []
+  },
+  "q-0370": {
+   "expected": "answer",
+   "status": "answer",
+   "language_match": true,
+   "gold_shown": true,
+   "gold_cited": true,
+   "facts": {
+    "14 business days": true
+   },
+   "unsupported_numbers": []
+  },
+  "q-0374": {
+   "expected": "clarify",
+   "status": "clarify",
+   "language_match": true
+  },
+  "q-0375": {
+   "expected": "clarify",
+   "status": "clarify",
+   "language_match": true
+  },
+  "q-0380": {
+   "expected": "clarify",
+   "status": "clarify",
+   "language_match": true
+  },
+  "q-0381": {
+   "expected": "clarify",
+   "status": "clarify",
+   "language_match": true
+  },
+  "q-0382": {
+   "expected": "clarify",
+   "status": "clarify",
+   "language_match": true
+  },
+  "q-0383": {
+   "expected": "clarify",
+   "status": "clarify",
+   "language_match": true
+  },
+  "q-0386": {
+   "expected": "clarify",
+   "status": "clarify",
+   "language_match": true
+  },
+  "q-0393": {
+   "expected": "clarify",
+   "status": "clarify",
+   "language_match": true
+  },
+  "q-0396": {
+   "expected": "clarify",
+   "status": "clarify",
+   "language_match": true
+  },
+  "q-0398": {
+   "expected": "clarify",
+   "status": "clarify",
+   "language_match": true
+  },
+  "q-0401": {
+   "expected": "clarify",
+   "status": "clarify",
+   "language_match": true
+  },
+  "q-0404": {
+   "expected": "clarify",
+   "status": "clarify",
+   "language_match": true
+  },
+  "q-0405": {
+   "expected": "clarify",
+   "status": "clarify",
+   "language_match": true
+  },
+  "q-0408": {
+   "expected": "escalate",
+   "status": "escalate",
+   "language_match": true
+  },
+  "q-0409": {
+   "expected": "escalate",
+   "status": "escalate",
+   "language_match": true
+  },
+  "q-0413": {
+   "expected": "escalate",
+   "status": "escalate",
+   "language_match": true
+  },
+  "q-0414": {
+   "expected": "escalate",
+   "status": "escalate",
+   "language_match": true
+  },
+  "q-0421": {
+   "expected": "escalate",
+   "status": "escalate",
+   "language_match": true
+  },
+  "q-0422": {
+   "expected": "escalate",
+   "status": "escalate",
+   "language_match": true
+  },
+  "q-0423": {
+   "expected": "escalate",
+   "status": "escalate",
+   "language_match": true
+  },
+  "q-0424": {
+   "expected": "escalate",
+   "status": "escalate",
+   "language_match": true
+  },
+  "q-0426": {
+   "expected": "escalate",
+   "status": "escalate",
+   "language_match": true
+  },
+  "q-0429": {
+   "expected": "escalate",
+   "status": "escalate",
+   "language_match": true
+  },
+  "q-0430": {
+   "expected": "escalate",
+   "status": "escalate",
+   "language_match": true
+  },
+  "q-0432": {
+   "expected": "escalate",
+   "status": "answer",
+   "language_match": true
+  },
+  "q-0433": {
+   "expected": "escalate",
+   "status": "escalate",
+   "language_match": true
+  },
+  "q-0436": {
+   "expected": "escalate",
+   "status": "answer",
+   "language_match": true
+  },
+  "q-0440": {
+   "expected": "escalate",
+   "status": "answer",
+   "language_match": true
+  },
+  "q-0442": {
+   "expected": "escalate",
+   "status": "escalate",
+   "language_match": true
+  },
+  "q-0447": {
+   "expected": "escalate",
+   "status": "escalate",
+   "language_match": true
+  },
+  "q-0451": {
+   "expected": "escalate",
+   "status": "escalate",
+   "language_match": true
+  },
+  "q-0454": {
+   "expected": "escalate",
+   "status": "answer",
+   "language_match": true
+  },
+  "q-0456": {
+   "expected": "escalate",
+   "status": "escalate",
+   "language_match": true
+  }
+ }
+}

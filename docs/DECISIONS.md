@@ -351,3 +351,21 @@ The same inspection found three content problems, fixed in the articles: a repea
 - Each configuration runs once. A run is repeated only if it crashes or a bug is found, and that is reported.
 
 **Glossary overlap, measured first** (`python -m musaid.glossary.overlap`): the same author drafted the queries and the glossary, and it shows. 81% of the Arabic-script dev queries and 71% of the test ones contain a glossary form word for word; 36% and 29% contain a form of two or more words. On dev the glossary prompt alone gives no measurable gain in either group (#8b against 5a: +0.009 with overlap, p = 0.52; −0.017 without, n = 20, p = 1.00). Any glossary gain on test has to be read with this overlap in mind.
+
+## ADR-018: Production is translate with the glossary, bge-m3, then the metadata filter
+
+**Status:** Accepted (2026-12-31)
+
+**Context:** ADR-017 named #9b the production candidate and set the checks it had to pass on test.
+
+**Decision:** `dense_bge_m3_translated_glossary_metadata` (#9b) is production.
+- **Against raw bge-m3 on test:** recall@10 0.847 against 0.747 (p < 0.001).
+- **Against the previous production setup (5a):** 0.847 against 0.827 (p = 0.025).
+- **English check passed:** 0.843 against 0.830 for raw bge-m3.
+- The CI gate's baseline is rewritten for the new setup. Before that, the new setup passed against the old baseline: overall recall@5 went from 0.700 to 0.739, and no variety dropped.
+
+The switch was made before the reranker configuration (#9a) had run on test. ADR-017 allows that, because #9a can't become production from its test score.
+
+**Consequences:**
+- The glossary's own share of the gain isn't established: #8b against 5a is +0.014 on test (p = 0.15). The filter's part is small in recall@10 and larger in recall@5 (0.704 to 0.741).
+- The glossary makes the translation prompt longer, so translation costs more per query.

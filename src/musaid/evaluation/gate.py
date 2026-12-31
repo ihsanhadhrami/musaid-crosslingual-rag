@@ -24,7 +24,7 @@ from musaid.evaluation.harness import load_split, metrics_for, scored
 from musaid.evaluation.run import CONFIGS, ROOT, run_config
 from musaid.generation.answer import PROMPT_VERSION, SYSTEM_PROMPT, TOP_K
 
-PRODUCTION = "dense_bge_m3_translated"
+PRODUCTION = "dense_bge_m3_translated_glossary_metadata"
 PER_VARIETY = 12
 # With 12 queries per variety, one query is worth 0.083. One may flip; two may not.
 TOLERANCE = {"overall": 0.03, "variety": 0.09}

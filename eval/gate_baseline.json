@@ -1,34 +1,34 @@
 {
- "config": "dense_bge_m3_translated",
+ "config": "dense_bge_m3_translated_glossary_metadata",
  "n": 60,
  "metrics": {
   "overall": {
-   "recall@5": 0.7,
-   "fidelity": 0.9362,
+   "recall@5": 0.7389,
+   "fidelity": 0.9574,
    "faithfulness": 1.0
   },
   "code_switched": {
-   "recall@5": 0.7639,
+   "recall@5": 0.8194,
    "fidelity": 1.0,
    "faithfulness": 1.0
   },
   "egyptian": {
-   "recall@5": 0.6944,
-   "fidelity": 0.9091,
+   "recall@5": 0.7361,
+   "fidelity": 1.0,
    "faithfulness": 1.0
   },
   "english": {
-   "recall@5": 0.7778,
+   "recall@5": 0.8333,
    "fidelity": 1.0,
    "faithfulness": 1.0
   },
   "gulf": {
-   "recall@5": 0.6111,
+   "recall@5": 0.625,
    "fidelity": 0.7778,
    "faithfulness": 1.0
   },
   "msa": {
-   "recall@5": 0.6528,
+   "recall@5": 0.6806,
    "fidelity": 1.0,
    "faithfulness": 1.0
   }

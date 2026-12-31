@@ -119,3 +119,12 @@ def test_reranker_caches_pair_scores_without_loading_a_model(tmp_path):
     again._predict = fake
     again.rerank(["بطاقة card"], [{"x": 0.9, "y": 0.1}], depth=2)
     assert len(calls) == 1 and again.pairs_cached == 2
+
+
+def test_load_test_summary_leaves_failed_requests_out_of_the_latency():
+    from musaid.evaluation.loadtest import percentile, summarise
+
+    assert percentile(list(range(1, 101)), 95) == 95
+    assert percentile([5.0], 50) == 5.0
+    r = summarise([(100.0, "answered"), (200.0, "clarify"), (9000.0, "http 429")])
+    assert r == {"n": 3, "errors": 1, "p50_ms": 100, "p95_ms": 200}
