@@ -1,0 +1,2864 @@
+{
+ "config": {
+  "name": "bm25_translated",
+  "description": "Ablation #4: translate Arabic queries to English (DeepSeek), then BM25",
+  "retriever": "bm25",
+  "query": "translated",
+  "translator": {
+   "model": "deepseek-flash",
+   "prompt_version": "v1"
+  },
+  "k1": 1.5,
+  "b": 0.75,
+  "k": 100
+ },
+ "split": "test",
+ "created": "2026-12-31T11:11:29+00:00",
+ "git": "24953fd",
+ "queries_total": 238,
+ "queries_scored": 208,
+ "index_seconds": 0.4,
+ "seconds": 0.08,
+ "ms_per_query": 0.36,
+ "translation": {
+  "queries": 238,
+  "translated": 173,
+  "model": "deepseek-flash",
+  "prompt_version": "v1",
+  "mean_input_tokens": 174.0,
+  "mean_output_tokens": 19.9,
+  "mean_latency_ms": 423.4,
+  "p95_latency_ms": 880.8,
+  "usd_per_1k_queries": 0.0277,
+  "mean_added_latency_ms": 307.7,
+  "texts": {
+   "q-0002": "I transferred 800 riyals to another person by mistake, and the dispute was approved. When will the amount return to my balance?",
+   "q-0003": "I transferred 800 riyals to someone by mistake and you approved the dispute, when will my money come back?",
+   "q-0004": "I transferred 800 riyals to someone by mistake and the complaint was accepted, when will the money be returned to me?",
+   "q-0005": "I made a transfer of 800 riyals to the wrong person and the dispute was approved, how many days until the money comes back?",
+   "q-0026": "I entered the password incorrectly several times and a message appeared saying there were too many attempts. How long do I have to wait?",
+   "q-0027": "I entered the password wrong several times and it showed me too many attempts, how long do I have to wait?",
+   "q-0028": "I entered the password wrong several times and it showed me that there were too many attempts, how long should I wait?",
+   "q-0029": "I entered the password wrong several times and the account got locked, how many minutes do I have to wait?",
+   "q-0032": "A store in Dubai told me it refunded my purchase amount to the card. How many days does it take for the amount to appear in my balance?",
+   "q-0033": "A shop in Dubai says they refunded the amount to the card I paid with, when will it reach my balance?",
+   "q-0034": "A shop in Dubai said they refunded the money to the card I paid with, how long until it shows up in the balance?",
+   "q-0035": "A shop in Dubai issued a refund to the card, how many business days until it shows up in the balance?",
+   "q-0044": "How can I send money to an InstaPay address through the app?",
+   "q-0045": "How do I transfer money to an InstaPay address from the app?",
+   "q-0046": "How do I send money to an InstaPay address from the app?",
+   "q-0047": "How do I send to an InstaPay address from the app?",
+   "q-0050": "My card broke. How much is the replacement fee in the UAE?",
+   "q-0051": "My card broke in two, how much do you charge for a replacement in the UAE?",
+   "q-0052": "My card got broken, how much is the replacement in the UAE?",
+   "q-0053": "My card is broken, how much is the replacement fee in the UAE?",
+   "q-0056": "I recently switched to an eSIM, and now the app won't let me send money. What's the reason?",
+   "q-0057": "I changed my SIM to an eSIM and now the app won't let me transfer, why?",
+   "q-0058": "I changed the line to an eSIM, and the app won't let me transfer money, why?",
+   "q-0059": "I switched to eSIM and now the app won't let me do a transfer, why?",
+   "q-0062": "I sent an amount to the wrong number five minutes ago. Can I still cancel the transfer?",
+   "q-0063": "I just transferred to the wrong number five minutes ago, can I cancel it?",
+   "q-0064": "I just transferred my money to the wrong number five minutes ago, can I cancel it?",
+   "q-0065": "I just made a transfer to the wrong number 5 minutes ago, can I cancel it?",
+   "q-0074": "I live in Cairo. Can I transfer money from my Sahla Pay account to my brother's bank account in Germany?",
+   "q-0075": "I'm in Cairo, can I transfer from Sahla Pay to my brother's account in Germany?",
+   "q-0076": "I'm in Cairo, can I send money from Sahla Pay to my brother's account in Germany?",
+   "q-0077": "I live in Cairo, can I make an international transfer to my brother in Germany?",
+   "q-0080": "I live in Abu Dhabi and I have an iPhone. How do I add my card to Apple Pay?",
+   "q-0081": "I'm in Abu Dhabi and I have an iPhone, how do I add the card to Apple Pay?",
+   "q-0082": "I live in Abu Dhabi and I have an iPhone, how do I add the card to Apple Pay?",
+   "q-0083": "I'm in Abu Dhabi, how do I add the card to Apple Pay?",
+   "q-0092": "I need to pay 45 thousand riyals for a car this week, but my daily limit is lower than that. Can it be raised?",
+   "q-0093": "I'm paying 45,000 riyals for a car this week and the daily limit isn't enough, can I raise it?",
+   "q-0094": "I need to pay 45 thousand riyals for the price of a car this week and the daily limit isn't enough, can I increase it?",
+   "q-0095": "I have to pay 45 thousand riyals for the car this week and the daily limit isn't enough, can I do an increase?",
+   "q-0098": "I use a VPN constantly, and the app has started asking me for a selfie for verification and it put one of my transfers on hold for review. Is the reason the virtual network?",
+   "q-0099": "I always use a VPN, and now the app keeps asking for a selfie every little while and the transfer is pending. Is the reason the VPN?",
+   "q-0100": "I always have a VPN on, and the app has started asking for a selfie every little while and the transfer is stuck, is this because of the VPN?",
+   "q-0101": "My VPN is always on and now the app is asking for a selfie and the transfer is on hold, is the problem because of the VPN?",
+   "q-0128": "The payment failed but the amount was deducted from my balance. I'm in Egypt, so when will it be returned to me?",
+   "q-0129": "The payment didn't go through, but the money was deducted from my balance and I'm in Egypt. When will it be returned?",
+   "q-0130": "The payment failed but the money was deducted from the balance, I'm in Egypt, when will it be refunded?",
+   "q-0131": "The payment failed but the amount was deducted from the balance, I'm in Egypt, when will it be refunded?",
+   "q-0140": "My account has been locked for the third time today, and waiting no longer unlocks it. What should I do?",
+   "q-0141": "My account has been locked for the third time today, and now even if I wait it doesn't unlock. What's the solution?",
+   "q-0142": "The account has been locked for the third time today and it won't open even if I wait, what should I do?",
+   "q-0143": "The account has been locked for the third time today and the timer no longer unlocks it, what should I do?",
+   "q-0152": "My account is not verified yet and I'm in Dubai. How much can I send daily? And what is required to verify it?",
+   "q-0153": "My account still isn't verified and I'm in Dubai, how much can I transfer per day and what do I need to verify it?",
+   "q-0154": "The account is still not verified and I'm in Dubai, how much can I send per day and what do I need to verify it?",
+   "q-0155": "My account isn't verified and I'm in Dubai, what's the daily limit and what documents are required?",
+   "q-0158": "I lost my card in Riyadh. How much is the fee to issue a replacement card?",
+   "q-0159": "I lost my card in Riyadh, how much do you charge for a new card?",
+   "q-0160": "I lost my card in Riyadh, how much will the new card cost me?",
+   "q-0161": "I lost the card in Riyadh, how much is the fee for the replacement?",
+   "q-0164": "I tried to close my account but the app doesn't allow it, and I still have an open dispute. Is that the reason?",
+   "q-0165": "I want to close my account but it wouldn't let me, and I still have an open dispute, is that the reason?",
+   "q-0166": "I want to close my account and the app won't let me, and I have a complaint that's still open, is that the reason?",
+   "q-0167": "I tried to close the account and it wouldn't let me, I still have a dispute open, is that the reason?",
+   "q-0170": "I installed the app on my new phone today, and now I can't transfer an amount to my cousin whom I've never transferred to before. Why?",
+   "q-0171": "I downloaded the app on my new phone today and I can't transfer to my cousin, it's the first time I'm transferring to him. Why?",
+   "q-0172": "I downloaded the app on my new phone today and I can't transfer to my cousin, it's the first time I'm sending to him. Why?",
+   "q-0173": "I set up the app on my new phone today and I can't make a transfer to my cousin, it's the first time I'm transferring to him, why?",
+   "q-0182": "My account is verified in Saudi Arabia. What is the maximum amount I can keep in the wallet?",
+   "q-0183": "My account is verified in Saudi Arabia, what is the maximum amount I can keep in the wallet?",
+   "q-0184": "My account is verified and I'm in Saudi Arabia, what's the maximum amount of money that can stay in the wallet?",
+   "q-0185": "My account is verified in Saudi Arabia, what's the maximum balance I can keep?",
+   "q-0194": "Sahla Pay closed my account without any prior notice and refuses to state the reason. Do you have the right to do that?",
+   "q-0195": "You froze my account without telling me and you don't want to say why, do you have the right to do that?",
+   "q-0196": "You locked my account without telling me and you're not willing to say why. Is that your right?",
+   "q-0197": "You suspended my account without any notice and you don't want to tell me the reason, is that allowed?",
+   "q-0200": "Is customer service available at 11 PM Cairo time?",
+   "q-0201": "Is customer service open at 11 PM? I'm in Cairo and I want to talk to someone.",
+   "q-0202": "Is customer service working at 11 PM? I'm in Cairo and I urgently need to talk to someone.",
+   "q-0203": "Is customer support working at 11 PM in Cairo?",
+   "q-0206": "Someone on WhatsApp is promising me guaranteed profits of 20% weekly from cryptocurrency and asking me to transfer money to his personal account. Is this trustworthy?",
+   "q-0207": "Someone on WhatsApp says guaranteed profits of 20% per week in crypto and wants me to transfer to his personal account, is he legit or a scammer?",
+   "q-0208": "Someone on WhatsApp is telling me there's a guaranteed 20% profit per week from crypto and wants me to transfer to his personal account, is this a scam?",
+   "q-0209": "Someone on WhatsApp says guaranteed profit of 20% per week on crypto and wants me to transfer to his account, is this a scam?",
+   "q-0224": "I entered the PIN incorrectly three times and it got blocked. Do I have to request a new card?",
+   "q-0225": "I entered the PIN wrong three times and it got locked, do I have to request a new card?",
+   "q-0226": "I entered the PIN wrong three times and the card got locked, do I have to order a new card?",
+   "q-0227": "I entered the PIN wrong three times and it got blocked, do I have to request a new card?",
+   "q-0230": "My brother who lives in London wants to send me an amount. Do you charge fees for receiving it?",
+   "q-0231": "My brother in London is sending me money, do you charge anything on receipt?",
+   "q-0232": "My brother is in London and he's going to send me money, do you charge anything when I receive it?",
+   "q-0233": "My brother in London is going to make a transfer for me, are there fees on receiving it with you?",
+   "q-0236": "I'm booking an Umrah package from Egypt and I'll pay the company by card. What is the maximum card payment per day?",
+   "q-0237": "I'm booking Umrah from Egypt and paying the company by card, how much can I pay by card per day?",
+   "q-0238": "I'm booking Umrah from Egypt and I'll pay the company by Visa, how much can I pay per day with the card?",
+   "q-0239": "I'm booking an Umrah package from Egypt and paying by card, what's the daily limit?",
+   "q-0242": "What documents are accepted as proof of address when verifying the account in Egypt? And must they be recent?",
+   "q-0245": "I'm wearing a hijab, can I take the verification selfie while wearing it?",
+   "q-0246": "I accidentally opened a second account with the same identity, what should I do?",
+   "q-0250": "What is the transfer fee to a bank account within the UAE?",
+   "q-0252": "How do I request money from my friend through the app instead of giving him my account number?",
+   "q-0254": "Can I top up my father's phone balance from my account?",
+   "q-0257": "When is a Sadad bill payment recorded after it's paid from the app?",
+   "q-0259": "If I transfer to a bank account in the UAE on Saturday, when will the money arrive?",
+   "q-0263": "I sent an amount to a number that isn't registered on Sahla Pay. How many days does the recipient have to receive it?",
+   "q-0265": "There's a deduction every month and I don't know what it is, how do I stop it?",
+   "q-0268": "My objection to a card transaction was rejected. Can I appeal the decision? And what is the available deadline?",
+   "q-0269": "The ATM deducted the money from my balance and didn't dispense cash, what should I do?",
+   "q-0275": "I have a Samsung phone and I'm in Egypt, can I add the card to Samsung Pay?",
+   "q-0277": "Can I change the card delivery address after the shipping agent has received it?",
+   "q-0278": "The hotel placed a hold on the card, when will the amount be released?",
+   "q-0279": "Can I get a card for my wife on my account?",
+   "q-0281": "Can my name be written in Arabic on the card?",
+   "q-0283": "What is the VAT percentage on service fees in Egypt?",
+   "q-0289": "How do I enable Face ID so I can log into the app without the password?",
+   "q-0299": "My father passed away, may God have mercy on him, and he has money in his account. How do we collect it?",
+   "q-0302": "I want my salary to be deposited to Sahla Pay, what exactly should I give the company?",
+   "q-0304": "Do you have business accounts for companies and shops?",
+   "q-0306": "I'm new to Saudi Arabia, what do I do to get the cashback on the first payment with the card?",
+   "q-0308": "On Eid al-Fitr 2026, does the international transfer go through normally or does it wait for the first working day?",
+   "q-0311": "I received the new card, how do I activate it?",
+   "q-0312": "If I freeze the card, can I still transfer money to someone normally?",
+   "q-0315": "What is the minimum age to open an account in the UAE?",
+   "q-0318": "My account isn't verified, can I request a card?",
+   "q-0319": "Someone sent me 25 thousand pounds and the account is still not verified, will the money come through?",
+   "q-0321": "What is the daily transfer limit from a minor's account in Egypt?",
+   "q-0322": "If I am the guardian and I close my account, what happens to my son's account in Egypt?",
+   "q-0328": "Does bill payments count toward the daily transfer limit?",
+   "q-0330": "If the dollar rate changes after I confirmed the international transfer, will the amount that arrives change?",
+   "q-0332": "What are the international transfer fees from an account registered in the UAE?",
+   "q-0333": "Is the tax calculated on the international transfer fee and not on the currency exchange difference yet? I'm in Saudi Arabia.",
+   "q-0344": "I returned the item to the store two weeks ago and I still haven't received anything. When does the refund period start?",
+   "q-0346": "The recipient spent part of the money I sent him by mistake, what happens?",
+   "q-0349": "I ordered furniture and they said delivery would be in two months, and now it's delayed. When can I open a dispute?",
+   "q-0351": "The card stopped working on its own without being broken and it's 8 months old, is the replacement for money?",
+   "q-0353": "I received a replacement card, why doesn't it work on Apple Pay?",
+   "q-0358": "Tracking shows the card was delivered and signed for, but I did not receive it. What happens now?",
+   "q-0362": "After I changed the SIM card, can I pay with the card in shops during these 24 hours?",
+   "q-0363": "Someone I met online asked me to receive money in my account and then transfer it to another person. Is there any risk in that?",
+   "q-0367": "If I close the account, can I get the old statements later?",
+   "q-0368": "I use my personal account for my local business, can you close it?",
+   "q-0373": "What is the fee for replacing a lost card?",
+   "q-0376": "Does technical support respond 24 hours or does it have specific hours?",
+   "q-0377": "What is the fee for ATM withdrawal?",
+   "q-0384": "Can I make an international transfer from my account?",
+   "q-0387": "How much is the shipping fee when paying by bank card?",
+   "q-0391": "What is the VAT percentage on your fees?",
+   "q-0392": "If I close my account, when will the remaining money in my account reach my bank account?",
+   "q-0394": "How long does an international transfer take to arrive?",
+   "q-0395": "What is your markup on the exchange rate?",
+   "q-0397": "What is the time limit available to file a dispute about a transfer I sent to the wrong person?",
+   "q-0402": "When does the account become inactive if I don't use it?",
+   "q-0403": "How long does the investigation into a dispute over a wrong transfer take?",
+   "q-0407": "Can I pay with Samsung Pay?",
+   "q-0410": "Can I split my purchases into four payments like Tabby?",
+   "q-0412": "Do you have mobile insurance if it gets stolen or broken?",
+   "q-0415": "I want to buy gold from the app, is there such a service?",
+   "q-0416": "Can I buy stocks or invest in the app?",
+   "q-0419": "Can I buy digital gift cards from the app and send them to my friends?",
+   "q-0425": "When will you open in Kuwait? I want to use the app there.",
+   "q-0427": "Can I collect airline miles when I pay with the card?",
+   "q-0434": "How do I become an authorized agent for Sahla Pay to receive cash deposits?",
+   "q-0437": "Can I designate a beneficiary to inherit my balance now, before anything happens?",
+   "q-0439": "Can a personal account manager be assigned to me because of my large transaction volume?",
+   "q-0443": "What is my balance right now exactly?",
+   "q-0445": "Please unlock my account now, I am the account holder.",
+   "q-0446": "Has my salary been deposited today or not yet?",
+   "q-0450": "How much did I spend on restaurants last month?",
+   "q-0453": "Is my friend Khaled's account verified or not? I want to make sure before I transfer to him.",
+   "q-0455": "They changed the email registered on my account on my behalf because I can't log in.",
+   "q-0457": "Who won the Al Hilal match yesterday?",
+   "q-0458": "Can you give me a recipe for kabsa?",
+   "q-0460": "What is the capital of Australia?"
+  }
+ },
+ "metrics": {
+  "overall": {
+   "n": 208,
+   "recall@5": 0.5513,
+   "recall@10": 0.6418,
+   "recall@20": 0.7476,
+   "mrr@10": 0.6198,
+   "ndcg@10": 0.5546
+  },
+  "variety": {
+   "code_switched": {
+    "n": 37,
+    "recall@5": 0.5901,
+    "recall@10": 0.6622,
+    "recall@20": 0.8288,
+    "mrr@10": 0.6164,
+    "ndcg@10": 0.5816
+   },
+   "egyptian": {
+    "n": 38,
+    "recall@5": 0.5482,
+    "recall@10": 0.6272,
+    "recall@20": 0.7237,
+    "mrr@10": 0.567,
+    "ndcg@10": 0.5155
+   },
+   "english": {
+    "n": 54,
+    "recall@5": 0.5556,
+    "recall@10": 0.6451,
+    "recall@20": 0.7284,
+    "mrr@10": 0.6431,
+    "ndcg@10": 0.5609
+   },
+   "gulf": {
+    "n": 39,
+    "recall@5": 0.4487,
+    "recall@10": 0.5641,
+    "recall@20": 0.6667,
+    "mrr@10": 0.5593,
+    "ndcg@10": 0.475
+   },
+   "msa": {
+    "n": 40,
+    "recall@5": 0.6125,
+    "recall@10": 0.7083,
+    "recall@20": 0.8,
+    "mrr@10": 0.7004,
+    "ndcg@10": 0.6357
+   }
+  },
+  "type": {
+   "ambiguous": {
+    "n": 20,
+    "recall@5": 0.5167,
+    "recall@10": 0.675,
+    "recall@20": 0.7083,
+    "mrr@10": 0.6326,
+    "ndcg@10": 0.5437
+   },
+   "country_specific": {
+    "n": 7,
+    "recall@5": 0.2619,
+    "recall@10": 0.4762,
+    "recall@20": 0.5714,
+    "mrr@10": 0.3988,
+    "ndcg@10": 0.3621
+   },
+   "factual": {
+    "n": 24,
+    "recall@5": 0.6389,
+    "recall@10": 0.7431,
+    "recall@20": 0.7986,
+    "mrr@10": 0.7259,
+    "ndcg@10": 0.6862
+   },
+   "multi_hop": {
+    "n": 6,
+    "recall@5": 0.0833,
+    "recall@10": 0.1389,
+    "recall@20": 0.1944,
+    "mrr@10": 0.1042,
+    "ndcg@10": 0.0891
+   },
+   "number_sensitive": {
+    "n": 67,
+    "recall@5": 0.5299,
+    "recall@10": 0.6343,
+    "recall@20": 0.7711,
+    "mrr@10": 0.7212,
+    "ndcg@10": 0.5792
+   },
+   "policy_eligibility": {
+    "n": 22,
+    "recall@5": 0.4773,
+    "recall@10": 0.5227,
+    "recall@20": 0.7197,
+    "mrr@10": 0.4811,
+    "ndcg@10": 0.4368
+   },
+   "procedural": {
+    "n": 19,
+    "recall@5": 0.7632,
+    "recall@10": 0.7632,
+    "recall@20": 0.8158,
+    "mrr@10": 0.6228,
+    "ndcg@10": 0.6591
+   },
+   "superseded_trap": {
+    "n": 11,
+    "recall@5": 0.303,
+    "recall@10": 0.3636,
+    "recall@20": 0.4848,
+    "mrr@10": 0.2736,
+    "ndcg@10": 0.2391
+   },
+   "troubleshooting": {
+    "n": 32,
+    "recall@5": 0.7135,
+    "recall@10": 0.7969,
+    "recall@20": 0.8958,
+    "mrr@10": 0.6773,
+    "ndcg@10": 0.6676
+   }
+  },
+  "gold_source": {
+   "draft": {
+    "n": 62,
+    "recall@5": 0.664,
+    "recall@10": 0.7016,
+    "recall@20": 0.7527,
+    "mrr@10": 0.7079,
+    "ndcg@10": 0.6362
+   },
+   "mixed": {
+    "n": 5,
+    "recall@5": 0.0,
+    "recall@10": 0.0667,
+    "recall@20": 0.1333,
+    "mrr@10": 0.025,
+    "ndcg@10": 0.0296
+   },
+   "rewritten": {
+    "n": 141,
+    "recall@5": 0.5213,
+    "recall@10": 0.6359,
+    "recall@20": 0.7671,
+    "mrr@10": 0.6021,
+    "ndcg@10": 0.5373
+   }
+  },
+  "parallel_by_variety": {
+   "code_switched": {
+    "n": 24,
+    "recall@5": 0.5417,
+    "recall@10": 0.6111,
+    "recall@20": 0.8125,
+    "mrr@10": 0.5441,
+    "ndcg@10": 0.5211
+   },
+   "egyptian": {
+    "n": 24,
+    "recall@5": 0.4722,
+    "recall@10": 0.5625,
+    "recall@20": 0.6806,
+    "mrr@10": 0.5227,
+    "ndcg@10": 0.4682
+   },
+   "english": {
+    "n": 24,
+    "recall@5": 0.4861,
+    "recall@10": 0.5764,
+    "recall@20": 0.6667,
+    "mrr@10": 0.6042,
+    "ndcg@10": 0.515
+   },
+   "gulf": {
+    "n": 24,
+    "recall@5": 0.4792,
+    "recall@10": 0.6042,
+    "recall@20": 0.7014,
+    "mrr@10": 0.5808,
+    "ndcg@10": 0.5073
+   },
+   "msa": {
+    "n": 24,
+    "recall@5": 0.5347,
+    "recall@10": 0.6458,
+    "recall@20": 0.7778,
+    "mrr@10": 0.6049,
+    "ndcg@10": 0.5678
+   }
+  },
+  "parallel_group_recall@10": {
+   "pg-001": {
+    "english": 0.6667,
+    "msa": 0.6667,
+    "gulf": 0.6667,
+    "egyptian": 0.3333,
+    "code_switched": 0.0
+   },
+   "pg-005": {
+    "english": 0.6667,
+    "msa": 1.0,
+    "gulf": 0.6667,
+    "egyptian": 0.6667,
+    "code_switched": 1.0
+   },
+   "pg-006": {
+    "english": 0.3333,
+    "msa": 0.0,
+    "gulf": 0.3333,
+    "egyptian": 0.0,
+    "code_switched": 0.3333
+   },
+   "pg-008": {
+    "english": 1.0,
+    "msa": 1.0,
+    "gulf": 1.0,
+    "egyptian": 1.0,
+    "code_switched": 1.0
+   },
+   "pg-009": {
+    "english": 0.6667,
+    "msa": 0.0,
+    "gulf": 0.0,
+    "egyptian": 0.0,
+    "code_switched": 0.0
+   },
+   "pg-010": {
+    "english": 0.0,
+    "msa": 0.0,
+    "gulf": 1.0,
+    "egyptian": 0.5,
+    "code_switched": 0.5
+   },
+   "pg-011": {
+    "english": 1.0,
+    "msa": 1.0,
+    "gulf": 1.0,
+    "egyptian": 1.0,
+    "code_switched": 1.0
+   },
+   "pg-013": {
+    "english": 0.3333,
+    "msa": 0.3333,
+    "gulf": 0.3333,
+    "egyptian": 0.3333,
+    "code_switched": 0.0
+   },
+   "pg-014": {
+    "english": 1.0,
+    "msa": 1.0,
+    "gulf": 1.0,
+    "egyptian": 1.0,
+    "code_switched": 1.0
+   },
+   "pg-016": {
+    "english": 0.3333,
+    "msa": 0.3333,
+    "gulf": 0.3333,
+    "egyptian": 0.6667,
+    "code_switched": 0.6667
+   },
+   "pg-017": {
+    "english": 1.0,
+    "msa": 1.0,
+    "gulf": 1.0,
+    "egyptian": 1.0,
+    "code_switched": 1.0
+   },
+   "pg-022": {
+    "english": 0.6667,
+    "msa": 1.0,
+    "gulf": 0.3333,
+    "egyptian": 1.0,
+    "code_switched": 0.6667
+   },
+   "pg-024": {
+    "english": 1.0,
+    "msa": 1.0,
+    "gulf": 1.0,
+    "egyptian": 0.5,
+    "code_switched": 1.0
+   },
+   "pg-026": {
+    "english": 0.0,
+    "msa": 0.3333,
+    "gulf": 0.0,
+    "egyptian": 0.0,
+    "code_switched": 0.0
+   },
+   "pg-027": {
+    "english": 0.6667,
+    "msa": 0.6667,
+    "gulf": 0.3333,
+    "egyptian": 0.3333,
+    "code_switched": 0.6667
+   },
+   "pg-028": {
+    "english": 0.0,
+    "msa": 0.6667,
+    "gulf": 0.6667,
+    "egyptian": 0.6667,
+    "code_switched": 1.0
+   },
+   "pg-029": {
+    "english": 0.6667,
+    "msa": 0.6667,
+    "gulf": 0.6667,
+    "egyptian": 0.6667,
+    "code_switched": 0.3333
+   },
+   "pg-031": {
+    "english": 0.3333,
+    "msa": 0.3333,
+    "gulf": 0.3333,
+    "egyptian": 0.6667,
+    "code_switched": 1.0
+   },
+   "pg-033": {
+    "english": 0.0,
+    "msa": 1.0,
+    "gulf": 0.0,
+    "egyptian": 0.0,
+    "code_switched": 0.0
+   },
+   "pg-034": {
+    "english": 1.0,
+    "msa": 1.0,
+    "gulf": 1.0,
+    "egyptian": 0.3333,
+    "code_switched": 1.0
+   },
+   "pg-035": {
+    "english": 1.0,
+    "msa": 1.0,
+    "gulf": 1.0,
+    "egyptian": 1.0,
+    "code_switched": 1.0
+   },
+   "pg-038": {
+    "english": 1.0,
+    "msa": 1.0,
+    "gulf": 1.0,
+    "egyptian": 1.0,
+    "code_switched": 1.0
+   },
+   "pg-039": {
+    "english": 0.0,
+    "msa": 0.0,
+    "gulf": 0.3333,
+    "egyptian": 0.3333,
+    "code_switched": 0.0
+   },
+   "pg-040": {
+    "english": 0.5,
+    "msa": 0.5,
+    "gulf": 0.5,
+    "egyptian": 0.5,
+    "code_switched": 0.5
+   }
+  }
+ },
+ "per_query": {
+  "q-0001": {
+   "first_gold_rank": 2,
+   "recall@10": 0.6667,
+   "top5": [
+    "kb-0078#c0",
+    "kb-0072#c0",
+    "kb-0345#c1",
+    "kb-0067#c0",
+    "kb-0097#c0"
+   ]
+  },
+  "q-0002": {
+   "first_gold_rank": 1,
+   "recall@10": 0.6667,
+   "top5": [
+    "kb-0075#c1",
+    "kb-0072#c0",
+    "kb-0345#c1",
+    "kb-0217#c3",
+    "kb-0021#c0"
+   ]
+  },
+  "q-0003": {
+   "first_gold_rank": 1,
+   "recall@10": 0.6667,
+   "top5": [
+    "kb-0072#c0",
+    "kb-0075#c1",
+    "kb-0078#c0",
+    "kb-0079#c0",
+    "kb-0021#c0"
+   ]
+  },
+  "q-0004": {
+   "first_gold_rank": 2,
+   "recall@10": 0.3333,
+   "top5": [
+    "kb-0210#c0",
+    "kb-0075#c1",
+    "kb-0163#c0",
+    "kb-0196#c0",
+    "kb-0167#c0"
+   ]
+  },
+  "q-0005": {
+   "first_gold_rank": 11,
+   "recall@10": 0.0,
+   "top5": [
+    "kb-0222#c3",
+    "kb-0217#c3",
+    "kb-0220#c3",
+    "kb-0345#c1",
+    "kb-0095#c0"
+   ]
+  },
+  "q-0025": {
+   "first_gold_rank": 1,
+   "recall@10": 0.6667,
+   "top5": [
+    "kb-0170#c0",
+    "kb-0130#c0",
+    "kb-0190#c0",
+    "kb-0271#c0",
+    "kb-0102#c0"
+   ]
+  },
+  "q-0026": {
+   "first_gold_rank": 1,
+   "recall@10": 1.0,
+   "top5": [
+    "kb-0154#c0",
+    "kb-0170#c0",
+    "kb-0155#c0",
+    "kb-0036#c0",
+    "kb-0327#c0"
+   ]
+  },
+  "q-0027": {
+   "first_gold_rank": 1,
+   "recall@10": 0.6667,
+   "top5": [
+    "kb-0170#c0",
+    "kb-0271#c0",
+    "kb-0154#c0",
+    "kb-0130#c0",
+    "kb-0078#c0"
+   ]
+  },
+  "q-0028": {
+   "first_gold_rank": 1,
+   "recall@10": 0.6667,
+   "top5": [
+    "kb-0170#c0",
+    "kb-0271#c0",
+    "kb-0154#c0",
+    "kb-0163#c0",
+    "kb-0152#c0"
+   ]
+  },
+  "q-0029": {
+   "first_gold_rank": 1,
+   "recall@10": 1.0,
+   "top5": [
+    "kb-0170#c0",
+    "kb-0154#c0",
+    "kb-0190#c0",
+    "kb-0173#c0",
+    "kb-0281#c0"
+   ]
+  },
+  "q-0031": {
+   "first_gold_rank": 4,
+   "recall@10": 0.3333,
+   "top5": [
+    "kb-0097#c0",
+    "kb-0042#c0",
+    "kb-0085#c0",
+    "kb-0072#c0",
+    "kb-0130#c0"
+   ]
+  },
+  "q-0032": {
+   "first_gold_rank": 11,
+   "recall@10": 0.0,
+   "top5": [
+    "kb-0078#c0",
+    "kb-0082#c0",
+    "kb-0089#c0",
+    "kb-0067#c0",
+    "kb-0130#c0"
+   ]
+  },
+  "q-0033": {
+   "first_gold_rank": 2,
+   "recall@10": 0.3333,
+   "top5": [
+    "kb-0085#c0",
+    "kb-0072#c0",
+    "kb-0092#c0",
+    "kb-0064#c0",
+    "kb-0353#c0"
+   ]
+  },
+  "q-0034": {
+   "first_gold_rank": 57,
+   "recall@10": 0.0,
+   "top5": [
+    "kb-0097#c0",
+    "kb-0042#c0",
+    "kb-0084#c0",
+    "kb-0092#c0",
+    "kb-0089#c0"
+   ]
+  },
+  "q-0035": {
+   "first_gold_rank": 5,
+   "recall@10": 0.3333,
+   "top5": [
+    "kb-0097#c0",
+    "kb-0042#c0",
+    "kb-0208#c0",
+    "kb-0073#c0",
+    "kb-0074#c0"
+   ]
+  },
+  "q-0043": {
+   "first_gold_rank": 2,
+   "recall@10": 1.0,
+   "top5": [
+    "kb-0302#c0",
+    "kb-0059#c0",
+    "kb-0284#c0",
+    "kb-0328#c3",
+    "kb-0250#c3"
+   ]
+  },
+  "q-0044": {
+   "first_gold_rank": 1,
+   "recall@10": 1.0,
+   "top5": [
+    "kb-0059#c0",
+    "kb-0284#c0",
+    "kb-0302#c0",
+    "kb-0250#c3",
+    "kb-0328#c3"
+   ]
+  },
+  "q-0045": {
+   "first_gold_rank": 2,
+   "recall@10": 1.0,
+   "top5": [
+    "kb-0302#c0",
+    "kb-0059#c0",
+    "kb-0284#c0",
+    "kb-0250#c3",
+    "kb-0328#c3"
+   ]
+  },
+  "q-0046": {
+   "first_gold_rank": 2,
+   "recall@10": 1.0,
+   "top5": [
+    "kb-0302#c0",
+    "kb-0059#c0",
+    "kb-0284#c0",
+    "kb-0328#c3",
+    "kb-0250#c3"
+   ]
+  },
+  "q-0047": {
+   "first_gold_rank": 2,
+   "recall@10": 1.0,
+   "top5": [
+    "kb-0302#c0",
+    "kb-0059#c0",
+    "kb-0284#c0",
+    "kb-0250#c3",
+    "kb-0328#c3"
+   ]
+  },
+  "q-0049": {
+   "first_gold_rank": 2,
+   "recall@10": 0.6667,
+   "top5": [
+    "kb-0130#c0",
+    "kb-0109#c0",
+    "kb-0108#c0",
+    "kb-0068#c0",
+    "kb-0147#c0"
+   ]
+  },
+  "q-0050": {
+   "first_gold_rank": 14,
+   "recall@10": 0.0,
+   "top5": [
+    "kb-0147#c0",
+    "kb-0130#c0",
+    "kb-0141#c0",
+    "kb-0068#c0",
+    "kb-0107#c0"
+   ]
+  },
+  "q-0051": {
+   "first_gold_rank": 16,
+   "recall@10": 0.0,
+   "top5": [
+    "kb-0130#c0",
+    "kb-0127#c0",
+    "kb-0144#c0",
+    "kb-0147#c0",
+    "kb-0092#c0"
+   ]
+  },
+  "q-0052": {
+   "first_gold_rank": 23,
+   "recall@10": 0.0,
+   "top5": [
+    "kb-0130#c0",
+    "kb-0068#c0",
+    "kb-0089#c0",
+    "kb-0147#c0",
+    "kb-0141#c0"
+   ]
+  },
+  "q-0053": {
+   "first_gold_rank": 13,
+   "recall@10": 0.0,
+   "top5": [
+    "kb-0147#c0",
+    "kb-0130#c0",
+    "kb-0141#c0",
+    "kb-0068#c0",
+    "kb-0107#c0"
+   ]
+  },
+  "q-0055": {
+   "first_gold_rank": 15,
+   "recall@10": 0.0,
+   "top5": [
+    "kb-0176#c0",
+    "kb-0267#c0",
+    "kb-0266#c0",
+    "kb-0273#c0",
+    "kb-0271#c0"
+   ]
+  },
+  "q-0056": {
+   "first_gold_rank": 19,
+   "recall@10": 0.0,
+   "top5": [
+    "kb-0176#c0",
+    "kb-0262#c0",
+    "kb-0267#c0",
+    "kb-0266#c0",
+    "kb-0273#c0"
+   ]
+  },
+  "q-0057": {
+   "first_gold_rank": 1,
+   "recall@10": 1.0,
+   "top5": [
+    "kb-0161#c0",
+    "kb-0176#c0",
+    "kb-0350#c0",
+    "kb-0178#c0",
+    "kb-0128#c0"
+   ]
+  },
+  "q-0058": {
+   "first_gold_rank": 2,
+   "recall@10": 0.5,
+   "top5": [
+    "kb-0176#c0",
+    "kb-0161#c0",
+    "kb-0170#c0",
+    "kb-0188#c0",
+    "kb-0167#c0"
+   ]
+  },
+  "q-0059": {
+   "first_gold_rank": 5,
+   "recall@10": 0.5,
+   "top5": [
+    "kb-0176#c0",
+    "kb-0167#c0",
+    "kb-0188#c0",
+    "kb-0267#c0",
+    "kb-0161#c0"
+   ]
+  },
+  "q-0061": {
+   "first_gold_rank": 1,
+   "recall@10": 1.0,
+   "top5": [
+    "kb-0044#c0",
+    "kb-0043#c0",
+    "kb-0062#c0",
+    "kb-0052#c0",
+    "kb-0302#c0"
+   ]
+  },
+  "q-0062": {
+   "first_gold_rank": 1,
+   "recall@10": 1.0,
+   "top5": [
+    "kb-0044#c0",
+    "kb-0043#c0",
+    "kb-0062#c0",
+    "kb-0302#c0",
+    "kb-0052#c0"
+   ]
+  },
+  "q-0063": {
+   "first_gold_rank": 1,
+   "recall@10": 1.0,
+   "top5": [
+    "kb-0044#c0",
+    "kb-0043#c0",
+    "kb-0302#c0",
+    "kb-0087#c0",
+    "kb-0062#c0"
+   ]
+  },
+  "q-0064": {
+   "first_gold_rank": 1,
+   "recall@10": 1.0,
+   "top5": [
+    "kb-0044#c0",
+    "kb-0043#c0",
+    "kb-0302#c0",
+    "kb-0062#c0",
+    "kb-0087#c0"
+   ]
+  },
+  "q-0065": {
+   "first_gold_rank": 1,
+   "recall@10": 1.0,
+   "top5": [
+    "kb-0044#c0",
+    "kb-0043#c0",
+    "kb-0202#c5",
+    "kb-0208#c1",
+    "kb-0062#c0"
+   ]
+  },
+  "q-0073": {
+   "first_gold_rank": 6,
+   "recall@10": 0.3333,
+   "top5": [
+    "kb-0231#c0",
+    "kb-0232#c0",
+    "kb-0054#c0",
+    "kb-0252#c0",
+    "kb-0020#c0"
+   ]
+  },
+  "q-0074": {
+   "first_gold_rank": 6,
+   "recall@10": 0.3333,
+   "top5": [
+    "kb-0231#c0",
+    "kb-0232#c0",
+    "kb-0020#c0",
+    "kb-0054#c0",
+    "kb-0252#c0"
+   ]
+  },
+  "q-0075": {
+   "first_gold_rank": 8,
+   "recall@10": 0.3333,
+   "top5": [
+    "kb-0020#c0",
+    "kb-0141#c0",
+    "kb-0284#c0",
+    "kb-0190#c0",
+    "kb-0054#c0"
+   ]
+  },
+  "q-0076": {
+   "first_gold_rank": 3,
+   "recall@10": 0.3333,
+   "top5": [
+    "kb-0284#c0",
+    "kb-0054#c0",
+    "kb-0070#c0",
+    "kb-0252#c0",
+    "kb-0020#c0"
+   ]
+  },
+  "q-0077": {
+   "first_gold_rank": 14,
+   "recall@10": 0.0,
+   "top5": [
+    "kb-0231#c0",
+    "kb-0232#c0",
+    "kb-0141#c0",
+    "kb-0016#c2",
+    "kb-0156#c0"
+   ]
+  },
+  "q-0079": {
+   "first_gold_rank": 1,
+   "recall@10": 1.0,
+   "top5": [
+    "kb-0111#c0",
+    "kb-0130#c0",
+    "kb-0188#c0",
+    "kb-0174#c0",
+    "kb-0102#c0"
+   ]
+  },
+  "q-0080": {
+   "first_gold_rank": 1,
+   "recall@10": 1.0,
+   "top5": [
+    "kb-0111#c0",
+    "kb-0130#c0",
+    "kb-0188#c0",
+    "kb-0110#c0",
+    "kb-0078#c0"
+   ]
+  },
+  "q-0081": {
+   "first_gold_rank": 1,
+   "recall@10": 1.0,
+   "top5": [
+    "kb-0111#c0",
+    "kb-0188#c0",
+    "kb-0130#c0",
+    "kb-0174#c0",
+    "kb-0306#c0"
+   ]
+  },
+  "q-0082": {
+   "first_gold_rank": 1,
+   "recall@10": 1.0,
+   "top5": [
+    "kb-0111#c0",
+    "kb-0188#c0",
+    "kb-0110#c0",
+    "kb-0130#c0",
+    "kb-0174#c0"
+   ]
+  },
+  "q-0083": {
+   "first_gold_rank": 1,
+   "recall@10": 1.0,
+   "top5": [
+    "kb-0111#c0",
+    "kb-0130#c0",
+    "kb-0298#c0",
+    "kb-0113#c0",
+    "kb-0306#c0"
+   ]
+  },
+  "q-0091": {
+   "first_gold_rank": 4,
+   "recall@10": 0.3333,
+   "top5": [
+    "kb-0122#c0",
+    "kb-0255#c0",
+    "kb-0136#c0",
+    "kb-0069#c0",
+    "kb-0068#c0"
+   ]
+  },
+  "q-0092": {
+   "first_gold_rank": 7,
+   "recall@10": 0.3333,
+   "top5": [
+    "kb-0122#c0",
+    "kb-0255#c0",
+    "kb-0136#c0",
+    "kb-0341#c0",
+    "kb-0246#c0"
+   ]
+  },
+  "q-0093": {
+   "first_gold_rank": 7,
+   "recall@10": 0.3333,
+   "top5": [
+    "kb-0246#c0",
+    "kb-0255#c0",
+    "kb-0257#c0",
+    "kb-0250#c4",
+    "kb-0122#c0"
+   ]
+  },
+  "q-0094": {
+   "first_gold_rank": 4,
+   "recall@10": 0.6667,
+   "top5": [
+    "kb-0341#c0",
+    "kb-0255#c0",
+    "kb-0246#c0",
+    "kb-0150#c0",
+    "kb-0069#c0"
+   ]
+  },
+  "q-0095": {
+   "first_gold_rank": 5,
+   "recall@10": 0.6667,
+   "top5": [
+    "kb-0341#c0",
+    "kb-0255#c0",
+    "kb-0246#c0",
+    "kb-0201#c7",
+    "kb-0069#c0"
+   ]
+  },
+  "q-0097": {
+   "first_gold_rank": 1,
+   "recall@10": 1.0,
+   "top5": [
+    "kb-0187#c0",
+    "kb-0213#c0",
+    "kb-0350#c0",
+    "kb-0257#c0",
+    "kb-0200#c0"
+   ]
+  },
+  "q-0098": {
+   "first_gold_rank": 1,
+   "recall@10": 1.0,
+   "top5": [
+    "kb-0187#c0",
+    "kb-0030#c0",
+    "kb-0009#c0",
+    "kb-0006#c0",
+    "kb-0163#c0"
+   ]
+  },
+  "q-0099": {
+   "first_gold_rank": 1,
+   "recall@10": 1.0,
+   "top5": [
+    "kb-0187#c0",
+    "kb-0213#c0",
+    "kb-0350#c0",
+    "kb-0257#c0",
+    "kb-0200#c0"
+   ]
+  },
+  "q-0100": {
+   "first_gold_rank": 1,
+   "recall@10": 1.0,
+   "top5": [
+    "kb-0187#c0",
+    "kb-0200#c0",
+    "kb-0350#c0",
+    "kb-0257#c0",
+    "kb-0213#c0"
+   ]
+  },
+  "q-0101": {
+   "first_gold_rank": 1,
+   "recall@10": 1.0,
+   "top5": [
+    "kb-0187#c0",
+    "kb-0200#c0",
+    "kb-0213#c0",
+    "kb-0350#c0",
+    "kb-0257#c0"
+   ]
+  },
+  "q-0127": {
+   "first_gold_rank": 1,
+   "recall@10": 0.6667,
+   "top5": [
+    "kb-0042#c0",
+    "kb-0062#c0",
+    "kb-0141#c0",
+    "kb-0097#c0",
+    "kb-0072#c0"
+   ]
+  },
+  "q-0128": {
+   "first_gold_rank": 2,
+   "recall@10": 1.0,
+   "top5": [
+    "kb-0041#c0",
+    "kb-0042#c0",
+    "kb-0072#c0",
+    "kb-0226#c3",
+    "kb-0184#c0"
+   ]
+  },
+  "q-0129": {
+   "first_gold_rank": 1,
+   "recall@10": 0.3333,
+   "top5": [
+    "kb-0042#c0",
+    "kb-0226#c3",
+    "kb-0041#c0",
+    "kb-0229#c3",
+    "kb-0128#c0"
+   ]
+  },
+  "q-0130": {
+   "first_gold_rank": 1,
+   "recall@10": 1.0,
+   "top5": [
+    "kb-0071#c3",
+    "kb-0042#c0",
+    "kb-0071#c2",
+    "kb-0071#c1",
+    "kb-0041#c0"
+   ]
+  },
+  "q-0131": {
+   "first_gold_rank": 1,
+   "recall@10": 0.6667,
+   "top5": [
+    "kb-0071#c3",
+    "kb-0042#c0",
+    "kb-0071#c2",
+    "kb-0071#c1",
+    "kb-0041#c0"
+   ]
+  },
+  "q-0139": {
+   "first_gold_rank": 1,
+   "recall@10": 1.0,
+   "top5": [
+    "kb-0168#c0",
+    "kb-0273#c0",
+    "kb-0165#c0",
+    "kb-0157#c0",
+    "kb-0275#c2"
+   ]
+  },
+  "q-0140": {
+   "first_gold_rank": 2,
+   "recall@10": 1.0,
+   "top5": [
+    "kb-0165#c0",
+    "kb-0168#c0",
+    "kb-0093#c0",
+    "kb-0154#c0",
+    "kb-0062#c0"
+   ]
+  },
+  "q-0141": {
+   "first_gold_rank": 1,
+   "recall@10": 1.0,
+   "top5": [
+    "kb-0168#c0",
+    "kb-0093#c0",
+    "kb-0165#c0",
+    "kb-0154#c0",
+    "kb-0062#c0"
+   ]
+  },
+  "q-0142": {
+   "first_gold_rank": 10,
+   "recall@10": 0.5,
+   "top5": [
+    "kb-0165#c0",
+    "kb-0190#c0",
+    "kb-0203#c6",
+    "kb-0204#c6",
+    "kb-0093#c0"
+   ]
+  },
+  "q-0143": {
+   "first_gold_rank": 1,
+   "recall@10": 1.0,
+   "top5": [
+    "kb-0154#c0",
+    "kb-0165#c0",
+    "kb-0168#c0",
+    "kb-0353#c0",
+    "kb-0310#c0"
+   ]
+  },
+  "q-0151": {
+   "first_gold_rank": 68,
+   "recall@10": 0.0,
+   "top5": [
+    "kb-0068#c0",
+    "kb-0030#c0",
+    "kb-0070#c0",
+    "kb-0018#c3",
+    "kb-0135#c0"
+   ]
+  },
+  "q-0152": {
+   "first_gold_rank": 8,
+   "recall@10": 0.3333,
+   "top5": [
+    "kb-0068#c0",
+    "kb-0030#c0",
+    "kb-0004#c1",
+    "kb-0308#c0",
+    "kb-0135#c0"
+   ]
+  },
+  "q-0153": {
+   "first_gold_rank": 37,
+   "recall@10": 0.0,
+   "top5": [
+    "kb-0068#c0",
+    "kb-0135#c0",
+    "kb-0030#c0",
+    "kb-0070#c0",
+    "kb-0018#c3"
+   ]
+  },
+  "q-0154": {
+   "first_gold_rank": 17,
+   "recall@10": 0.0,
+   "top5": [
+    "kb-0068#c0",
+    "kb-0022#c0",
+    "kb-0030#c0",
+    "kb-0018#c3",
+    "kb-0135#c0"
+   ]
+  },
+  "q-0155": {
+   "first_gold_rank": 29,
+   "recall@10": 0.0,
+   "top5": [
+    "kb-0018#c3",
+    "kb-0041#c0",
+    "kb-0030#c0",
+    "kb-0004#c3",
+    "kb-0150#c0"
+   ]
+  },
+  "q-0157": {
+   "first_gold_rank": 3,
+   "recall@10": 0.6667,
+   "top5": [
+    "kb-0130#c0",
+    "kb-0141#c0",
+    "kb-0107#c0",
+    "kb-0147#c0",
+    "kb-0275#c1"
+   ]
+  },
+  "q-0158": {
+   "first_gold_rank": 2,
+   "recall@10": 0.6667,
+   "top5": [
+    "kb-0130#c0",
+    "kb-0107#c0",
+    "kb-0141#c0",
+    "kb-0108#c0",
+    "kb-0109#c0"
+   ]
+  },
+  "q-0159": {
+   "first_gold_rank": 7,
+   "recall@10": 0.3333,
+   "top5": [
+    "kb-0141#c0",
+    "kb-0130#c0",
+    "kb-0147#c0",
+    "kb-0165#c0",
+    "kb-0127#c0"
+   ]
+  },
+  "q-0160": {
+   "first_gold_rank": 4,
+   "recall@10": 0.3333,
+   "top5": [
+    "kb-0141#c0",
+    "kb-0130#c0",
+    "kb-0147#c0",
+    "kb-0107#c0",
+    "kb-0275#c1"
+   ]
+  },
+  "q-0161": {
+   "first_gold_rank": 3,
+   "recall@10": 0.6667,
+   "top5": [
+    "kb-0141#c0",
+    "kb-0130#c0",
+    "kb-0107#c0",
+    "kb-0108#c0",
+    "kb-0109#c0"
+   ]
+  },
+  "q-0163": {
+   "first_gold_rank": 14,
+   "recall@10": 0.0,
+   "top5": [
+    "kb-0094#c0",
+    "kb-0176#c0",
+    "kb-0086#c0",
+    "kb-0085#c0",
+    "kb-0088#c0"
+   ]
+  },
+  "q-0164": {
+   "first_gold_rank": 1,
+   "recall@10": 0.6667,
+   "top5": [
+    "kb-0193#c0",
+    "kb-0086#c0",
+    "kb-0085#c0",
+    "kb-0201#c12",
+    "kb-0202#c12"
+   ]
+  },
+  "q-0165": {
+   "first_gold_rank": 4,
+   "recall@10": 0.6667,
+   "top5": [
+    "kb-0086#c0",
+    "kb-0078#c0",
+    "kb-0094#c0",
+    "kb-0201#c12",
+    "kb-0202#c12"
+   ]
+  },
+  "q-0166": {
+   "first_gold_rank": 4,
+   "recall@10": 0.6667,
+   "top5": [
+    "kb-0086#c0",
+    "kb-0176#c0",
+    "kb-0210#c0",
+    "kb-0208#c3",
+    "kb-0078#c0"
+   ]
+  },
+  "q-0167": {
+   "first_gold_rank": 1,
+   "recall@10": 1.0,
+   "top5": [
+    "kb-0193#c0",
+    "kb-0201#c12",
+    "kb-0202#c12",
+    "kb-0086#c0",
+    "kb-0163#c0"
+   ]
+  },
+  "q-0169": {
+   "first_gold_rank": 1,
+   "recall@10": 0.6667,
+   "top5": [
+    "kb-0160#c0",
+    "kb-0170#c0",
+    "kb-0104#c0",
+    "kb-0128#c0",
+    "kb-0103#c0"
+   ]
+  },
+  "q-0170": {
+   "first_gold_rank": 3,
+   "recall@10": 0.6667,
+   "top5": [
+    "kb-0165#c0",
+    "kb-0041#c0",
+    "kb-0160#c0",
+    "kb-0104#c0",
+    "kb-0172#c0"
+   ]
+  },
+  "q-0171": {
+   "first_gold_rank": 6,
+   "recall@10": 0.6667,
+   "top5": [
+    "kb-0165#c0",
+    "kb-0086#c0",
+    "kb-0039#c0",
+    "kb-0346#c0",
+    "kb-0072#c0"
+   ]
+  },
+  "q-0172": {
+   "first_gold_rank": 4,
+   "recall@10": 0.6667,
+   "top5": [
+    "kb-0165#c0",
+    "kb-0086#c0",
+    "kb-0039#c0",
+    "kb-0160#c0",
+    "kb-0346#c0"
+   ]
+  },
+  "q-0173": {
+   "first_gold_rank": 8,
+   "recall@10": 0.3333,
+   "top5": [
+    "kb-0086#c0",
+    "kb-0346#c0",
+    "kb-0165#c0",
+    "kb-0039#c0",
+    "kb-0103#c0"
+   ]
+  },
+  "q-0181": {
+   "first_gold_rank": 1,
+   "recall@10": 0.3333,
+   "top5": [
+    "kb-0135#c0",
+    "kb-0220#c0",
+    "kb-0024#c1",
+    "kb-0068#c0",
+    "kb-0165#c0"
+   ]
+  },
+  "q-0182": {
+   "first_gold_rank": 1,
+   "recall@10": 0.3333,
+   "top5": [
+    "kb-0135#c0",
+    "kb-0024#c1",
+    "kb-0220#c0",
+    "kb-0068#c0",
+    "kb-0034#c0"
+   ]
+  },
+  "q-0183": {
+   "first_gold_rank": 1,
+   "recall@10": 0.3333,
+   "top5": [
+    "kb-0135#c0",
+    "kb-0024#c1",
+    "kb-0220#c0",
+    "kb-0068#c0",
+    "kb-0034#c0"
+   ]
+  },
+  "q-0184": {
+   "first_gold_rank": 1,
+   "recall@10": 0.6667,
+   "top5": [
+    "kb-0135#c0",
+    "kb-0220#c0",
+    "kb-0189#c0",
+    "kb-0041#c0",
+    "kb-0025#c0"
+   ]
+  },
+  "q-0185": {
+   "first_gold_rank": 1,
+   "recall@10": 1.0,
+   "top5": [
+    "kb-0135#c0",
+    "kb-0024#c1",
+    "kb-0068#c0",
+    "kb-0028#c0",
+    "kb-0028#c1"
+   ]
+  },
+  "q-0193": {
+   "first_gold_rank": 85,
+   "recall@10": 0.0,
+   "top5": [
+    "kb-0188#c0",
+    "kb-0167#c0",
+    "kb-0094#c0",
+    "kb-0176#c0",
+    "kb-0174#c0"
+   ]
+  },
+  "q-0194": {
+   "first_gold_rank": 1,
+   "recall@10": 1.0,
+   "top5": [
+    "kb-0195#c0",
+    "kb-0201#c13",
+    "kb-0202#c13",
+    "kb-0202#c2",
+    "kb-0201#c2"
+   ]
+  },
+  "q-0195": {
+   "first_gold_rank": null,
+   "recall@10": 0.0,
+   "top5": [
+    "kb-0188#c0",
+    "kb-0167#c0",
+    "kb-0163#c0",
+    "kb-0346#c1",
+    "kb-0030#c0"
+   ]
+  },
+  "q-0196": {
+   "first_gold_rank": 90,
+   "recall@10": 0.0,
+   "top5": [
+    "kb-0167#c0",
+    "kb-0188#c0",
+    "kb-0173#c0",
+    "kb-0163#c0",
+    "kb-0170#c0"
+   ]
+  },
+  "q-0197": {
+   "first_gold_rank": 18,
+   "recall@10": 0.0,
+   "top5": [
+    "kb-0188#c0",
+    "kb-0163#c0",
+    "kb-0167#c0",
+    "kb-0209#c2",
+    "kb-0214#c1"
+   ]
+  },
+  "q-0199": {
+   "first_gold_rank": 1,
+   "recall@10": 1.0,
+   "top5": [
+    "kb-0309#c0",
+    "kb-0289#c0",
+    "kb-0186#c0",
+    "kb-0185#c0",
+    "kb-0201#c21"
+   ]
+  },
+  "q-0200": {
+   "first_gold_rank": 4,
+   "recall@10": 1.0,
+   "top5": [
+    "kb-0202#c21",
+    "kb-0201#c21",
+    "kb-0289#c0",
+    "kb-0309#c0",
+    "kb-0281#c0"
+   ]
+  },
+  "q-0201": {
+   "first_gold_rank": 2,
+   "recall@10": 1.0,
+   "top5": [
+    "kb-0289#c0",
+    "kb-0309#c0",
+    "kb-0201#c21",
+    "kb-0202#c21",
+    "kb-0186#c0"
+   ]
+  },
+  "q-0202": {
+   "first_gold_rank": 2,
+   "recall@10": 0.3333,
+   "top5": [
+    "kb-0289#c0",
+    "kb-0309#c0",
+    "kb-0201#c21",
+    "kb-0202#c21",
+    "kb-0300#c0"
+   ]
+  },
+  "q-0203": {
+   "first_gold_rank": 2,
+   "recall@10": 1.0,
+   "top5": [
+    "kb-0289#c0",
+    "kb-0309#c0",
+    "kb-0201#c21",
+    "kb-0202#c21",
+    "kb-0185#c0"
+   ]
+  },
+  "q-0205": {
+   "first_gold_rank": 1,
+   "recall@10": 1.0,
+   "top5": [
+    "kb-0164#c0",
+    "kb-0249#c0",
+    "kb-0156#c0",
+    "kb-0311#c0",
+    "kb-0163#c0"
+   ]
+  },
+  "q-0206": {
+   "first_gold_rank": 1,
+   "recall@10": 1.0,
+   "top5": [
+    "kb-0164#c0",
+    "kb-0170#c0",
+    "kb-0163#c0",
+    "kb-0030#c0",
+    "kb-0074#c0"
+   ]
+  },
+  "q-0207": {
+   "first_gold_rank": 1,
+   "recall@10": 1.0,
+   "top5": [
+    "kb-0164#c0",
+    "kb-0311#c0",
+    "kb-0170#c0",
+    "kb-0163#c0",
+    "kb-0162#c0"
+   ]
+  },
+  "q-0208": {
+   "first_gold_rank": 1,
+   "recall@10": 1.0,
+   "top5": [
+    "kb-0164#c0",
+    "kb-0167#c0",
+    "kb-0163#c0",
+    "kb-0311#c0",
+    "kb-0156#c0"
+   ]
+  },
+  "q-0209": {
+   "first_gold_rank": 1,
+   "recall@10": 1.0,
+   "top5": [
+    "kb-0164#c0",
+    "kb-0311#c0",
+    "kb-0163#c0",
+    "kb-0156#c0",
+    "kb-0162#c0"
+   ]
+  },
+  "q-0223": {
+   "first_gold_rank": 1,
+   "recall@10": 1.0,
+   "top5": [
+    "kb-0105#c0",
+    "kb-0104#c0",
+    "kb-0203#c3",
+    "kb-0204#c3",
+    "kb-0114#c0"
+   ]
+  },
+  "q-0224": {
+   "first_gold_rank": 1,
+   "recall@10": 1.0,
+   "top5": [
+    "kb-0105#c0",
+    "kb-0104#c0",
+    "kb-0203#c3",
+    "kb-0204#c3",
+    "kb-0114#c0"
+   ]
+  },
+  "q-0225": {
+   "first_gold_rank": 2,
+   "recall@10": 1.0,
+   "top5": [
+    "kb-0113#c0",
+    "kb-0105#c0",
+    "kb-0104#c0",
+    "kb-0170#c0",
+    "kb-0151#c0"
+   ]
+  },
+  "q-0226": {
+   "first_gold_rank": 1,
+   "recall@10": 1.0,
+   "top5": [
+    "kb-0105#c0",
+    "kb-0113#c0",
+    "kb-0104#c0",
+    "kb-0103#c0",
+    "kb-0170#c0"
+   ]
+  },
+  "q-0227": {
+   "first_gold_rank": 1,
+   "recall@10": 1.0,
+   "top5": [
+    "kb-0105#c0",
+    "kb-0104#c0",
+    "kb-0163#c0",
+    "kb-0130#c0",
+    "kb-0114#c0"
+   ]
+  },
+  "q-0229": {
+   "first_gold_rank": 12,
+   "recall@10": 0.0,
+   "top5": [
+    "kb-0078#c0",
+    "kb-0163#c0",
+    "kb-0070#c0",
+    "kb-0141#c0",
+    "kb-0103#c0"
+   ]
+  },
+  "q-0230": {
+   "first_gold_rank": 23,
+   "recall@10": 0.0,
+   "top5": [
+    "kb-0097#c0",
+    "kb-0231#c0",
+    "kb-0232#c0",
+    "kb-0025#c0",
+    "kb-0354#c0"
+   ]
+  },
+  "q-0231": {
+   "first_gold_rank": 9,
+   "recall@10": 0.3333,
+   "top5": [
+    "kb-0163#c0",
+    "kb-0060#c0",
+    "kb-0078#c0",
+    "kb-0097#c0",
+    "kb-0123#c0"
+   ]
+  },
+  "q-0232": {
+   "first_gold_rank": 9,
+   "recall@10": 0.3333,
+   "top5": [
+    "kb-0163#c0",
+    "kb-0128#c0",
+    "kb-0334#c0",
+    "kb-0097#c0",
+    "kb-0024#c1"
+   ]
+  },
+  "q-0233": {
+   "first_gold_rank": 16,
+   "recall@10": 0.0,
+   "top5": [
+    "kb-0141#c0",
+    "kb-0128#c0",
+    "kb-0107#c0",
+    "kb-0041#c0",
+    "kb-0103#c0"
+   ]
+  },
+  "q-0235": {
+   "first_gold_rank": 1,
+   "recall@10": 0.5,
+   "top5": [
+    "kb-0248#c0",
+    "kb-0330#c0",
+    "kb-0311#c0",
+    "kb-0248#c3",
+    "kb-0130#c0"
+   ]
+  },
+  "q-0236": {
+   "first_gold_rank": 1,
+   "recall@10": 0.5,
+   "top5": [
+    "kb-0248#c0",
+    "kb-0311#c0",
+    "kb-0330#c0",
+    "kb-0248#c3",
+    "kb-0123#c0"
+   ]
+  },
+  "q-0237": {
+   "first_gold_rank": 1,
+   "recall@10": 0.5,
+   "top5": [
+    "kb-0248#c0",
+    "kb-0330#c0",
+    "kb-0248#c3",
+    "kb-0311#c0",
+    "kb-0144#c0"
+   ]
+  },
+  "q-0238": {
+   "first_gold_rank": 1,
+   "recall@10": 0.5,
+   "top5": [
+    "kb-0248#c0",
+    "kb-0330#c0",
+    "kb-0311#c0",
+    "kb-0248#c3",
+    "kb-0048#c0"
+   ]
+  },
+  "q-0239": {
+   "first_gold_rank": 1,
+   "recall@10": 0.5,
+   "top5": [
+    "kb-0248#c0",
+    "kb-0330#c0",
+    "kb-0311#c0",
+    "kb-0344#c0",
+    "kb-0248#c3"
+   ]
+  },
+  "q-0242": {
+   "first_gold_rank": 1,
+   "recall@10": 1.0,
+   "top5": [
+    "kb-0005#c0",
+    "kb-0018#c3",
+    "kb-0004#c2",
+    "kb-0018#c1",
+    "kb-0018#c2"
+   ]
+  },
+  "q-0245": {
+   "first_gold_rank": 3,
+   "recall@10": 1.0,
+   "top5": [
+    "kb-0006#c0",
+    "kb-0009#c0",
+    "kb-0017#c0",
+    "kb-0183#c0",
+    "kb-0005#c0"
+   ]
+  },
+  "q-0246": {
+   "first_gold_rank": 1,
+   "recall@10": 1.0,
+   "top5": [
+    "kb-0021#c0",
+    "kb-0086#c0",
+    "kb-0022#c0",
+    "kb-0007#c0",
+    "kb-0165#c0"
+   ]
+  },
+  "q-0248": {
+   "first_gold_rank": 2,
+   "recall@10": 1.0,
+   "top5": [
+    "kb-0024#c1",
+    "kb-0024#c0",
+    "kb-0004#c1",
+    "kb-0028#c2",
+    "kb-0072#c0"
+   ]
+  },
+  "q-0250": {
+   "first_gold_rank": 40,
+   "recall@10": 0.0,
+   "top5": [
+    "kb-0032#c0",
+    "kb-0218#c3",
+    "kb-0252#c0",
+    "kb-0138#c0",
+    "kb-0054#c0"
+   ]
+  },
+  "q-0252": {
+   "first_gold_rank": 1,
+   "recall@10": 1.0,
+   "top5": [
+    "kb-0045#c0",
+    "kb-0070#c0",
+    "kb-0156#c0",
+    "kb-0165#c0",
+    "kb-0011#c0"
+   ]
+  },
+  "q-0254": {
+   "first_gold_rank": 49,
+   "recall@10": 0.0,
+   "top5": [
+    "kb-0054#c0",
+    "kb-0041#c0",
+    "kb-0189#c0",
+    "kb-0067#c0",
+    "kb-0165#c0"
+   ]
+  },
+  "q-0255": {
+   "first_gold_rank": 1,
+   "recall@10": 0.3333,
+   "top5": [
+    "kb-0051#c0",
+    "kb-0336#c0",
+    "kb-0338#c0",
+    "kb-0250#c0",
+    "kb-0249#c1"
+   ]
+  },
+  "q-0257": {
+   "first_gold_rank": 1,
+   "recall@10": 1.0,
+   "top5": [
+    "kb-0058#c0",
+    "kb-0048#c0",
+    "kb-0268#c1",
+    "kb-0248#c0",
+    "kb-0049#c0"
+   ]
+  },
+  "q-0258": {
+   "first_gold_rank": 2,
+   "recall@10": 1.0,
+   "top5": [
+    "kb-0250#c0",
+    "kb-0343#c0",
+    "kb-0060#c0",
+    "kb-0338#c0",
+    "kb-0046#c0"
+   ]
+  },
+  "q-0259": {
+   "first_gold_rank": 12,
+   "recall@10": 0.0,
+   "top5": [
+    "kb-0219#c3",
+    "kb-0221#c3",
+    "kb-0225#c3",
+    "kb-0223#c3",
+    "kb-0032#c0"
+   ]
+  },
+  "q-0261": {
+   "first_gold_rank": 1,
+   "recall@10": 0.6667,
+   "top5": [
+    "kb-0064#c0",
+    "kb-0130#c0",
+    "kb-0139#c0",
+    "kb-0236#c3",
+    "kb-0091#c0"
+   ]
+  },
+  "q-0263": {
+   "first_gold_rank": 1,
+   "recall@10": 0.3333,
+   "top5": [
+    "kb-0067#c0",
+    "kb-0052#c0",
+    "kb-0036#c0",
+    "kb-0059#c0",
+    "kb-0063#c0"
+   ]
+  },
+  "q-0265": {
+   "first_gold_rank": 1,
+   "recall@10": 0.3333,
+   "top5": [
+    "kb-0127#c0",
+    "kb-0210#c0",
+    "kb-0354#c0",
+    "kb-0332#c0",
+    "kb-0189#c0"
+   ]
+  },
+  "q-0268": {
+   "first_gold_rank": 1,
+   "recall@10": 1.0,
+   "top5": [
+    "kb-0086#c0",
+    "kb-0345#c1",
+    "kb-0208#c3",
+    "kb-0210#c0",
+    "kb-0077#c0"
+   ]
+  },
+  "q-0269": {
+   "first_gold_rank": 2,
+   "recall@10": 1.0,
+   "top5": [
+    "kb-0116#c0",
+    "kb-0089#c0",
+    "kb-0208#c0",
+    "kb-0208#c3",
+    "kb-0332#c0"
+   ]
+  },
+  "q-0271": {
+   "first_gold_rank": 1,
+   "recall@10": 1.0,
+   "top5": [
+    "kb-0094#c0",
+    "kb-0074#c0",
+    "kb-0078#c0",
+    "kb-0208#c2",
+    "kb-0076#c0"
+   ]
+  },
+  "q-0275": {
+   "first_gold_rank": 1,
+   "recall@10": 1.0,
+   "top5": [
+    "kb-0112#c0",
+    "kb-0306#c0",
+    "kb-0178#c0",
+    "kb-0148#c0",
+    "kb-0113#c0"
+   ]
+  },
+  "q-0277": {
+   "first_gold_rank": 1,
+   "recall@10": 1.0,
+   "top5": [
+    "kb-0121#c0",
+    "kb-0120#c0",
+    "kb-0102#c0",
+    "kb-0203#c1",
+    "kb-0204#c1"
+   ]
+  },
+  "q-0278": {
+   "first_gold_rank": 1,
+   "recall@10": 1.0,
+   "top5": [
+    "kb-0123#c0",
+    "kb-0203#c3",
+    "kb-0204#c3",
+    "kb-0267#c0",
+    "kb-0348#c0"
+   ]
+  },
+  "q-0279": {
+   "first_gold_rank": 1,
+   "recall@10": 0.5,
+   "top5": [
+    "kb-0124#c0",
+    "kb-0165#c0",
+    "kb-0102#c0",
+    "kb-0004#c1",
+    "kb-0129#c0"
+   ]
+  },
+  "q-0281": {
+   "first_gold_rank": 1,
+   "recall@10": 1.0,
+   "top5": [
+    "kb-0129#c0",
+    "kb-0179#c0",
+    "kb-0086#c0",
+    "kb-0087#c0",
+    "kb-0262#c0"
+   ]
+  },
+  "q-0282": {
+   "first_gold_rank": 1,
+   "recall@10": 1.0,
+   "top5": [
+    "kb-0141#c0",
+    "kb-0035#c0",
+    "kb-0201#c7",
+    "kb-0136#c0",
+    "kb-0234#c4"
+   ]
+  },
+  "q-0283": {
+   "first_gold_rank": 3,
+   "recall@10": 1.0,
+   "top5": [
+    "kb-0055#c0",
+    "kb-0207#c0",
+    "kb-0206#c0",
+    "kb-0038#c0",
+    "kb-0143#c0"
+   ]
+  },
+  "q-0286": {
+   "first_gold_rank": 2,
+   "recall@10": 1.0,
+   "top5": [
+    "kb-0163#c0",
+    "kb-0153#c0",
+    "kb-0152#c0",
+    "kb-0350#c0",
+    "kb-0271#c0"
+   ]
+  },
+  "q-0289": {
+   "first_gold_rank": 1,
+   "recall@10": 1.0,
+   "top5": [
+    "kb-0159#c0",
+    "kb-0165#c0",
+    "kb-0163#c0",
+    "kb-0017#c0",
+    "kb-0205#c2"
+   ]
+  },
+  "q-0291": {
+   "first_gold_rank": 1,
+   "recall@10": 1.0,
+   "top5": [
+    "kb-0172#c0",
+    "kb-0294#c0",
+    "kb-0178#c0",
+    "kb-0335#c0",
+    "kb-0001#c0"
+   ]
+  },
+  "q-0294": {
+   "first_gold_rank": 1,
+   "recall@10": 1.0,
+   "top5": [
+    "kb-0181#c0",
+    "kb-0352#c1",
+    "kb-0343#c0",
+    "kb-0180#c0",
+    "kb-0287#c0"
+   ]
+  },
+  "q-0299": {
+   "first_gold_rank": null,
+   "recall@10": 0.0,
+   "top5": [
+    "kb-0004#c1",
+    "kb-0024#c1",
+    "kb-0030#c0",
+    "kb-0102#c0",
+    "kb-0078#c0"
+   ]
+  },
+  "q-0300": {
+   "first_gold_rank": 1,
+   "recall@10": 1.0,
+   "top5": [
+    "kb-0231#c0",
+    "kb-0312#c0",
+    "kb-0269#c1",
+    "kb-0331#c0",
+    "kb-0249#c0"
+   ]
+  },
+  "q-0302": {
+   "first_gold_rank": 3,
+   "recall@10": 0.5,
+   "top5": [
+    "kb-0347#c0",
+    "kb-0020#c0",
+    "kb-0252#c0",
+    "kb-0338#c0",
+    "kb-0210#c0"
+   ]
+  },
+  "q-0303": {
+   "first_gold_rank": 2,
+   "recall@10": 1.0,
+   "top5": [
+    "kb-0256#c0",
+    "kb-0259#c0",
+    "kb-0258#c0",
+    "kb-0337#c0",
+    "kb-0263#c0"
+   ]
+  },
+  "q-0304": {
+   "first_gold_rank": 1,
+   "recall@10": 1.0,
+   "top5": [
+    "kb-0310#c0",
+    "kb-0097#c0",
+    "kb-0096#c0",
+    "kb-0260#c0",
+    "kb-0025#c0"
+   ]
+  },
+  "q-0306": {
+   "first_gold_rank": 1,
+   "recall@10": 1.0,
+   "top5": [
+    "kb-0313#c0",
+    "kb-0165#c0",
+    "kb-0326#c0",
+    "kb-0318#c0",
+    "kb-0119#c0"
+   ]
+  },
+  "q-0307": {
+   "first_gold_rank": 1,
+   "recall@10": 1.0,
+   "top5": [
+    "kb-0314#c0",
+    "kb-0326#c0",
+    "kb-0321#c0",
+    "kb-0070#c0",
+    "kb-0068#c0"
+   ]
+  },
+  "q-0308": {
+   "first_gold_rank": 1,
+   "recall@10": 1.0,
+   "top5": [
+    "kb-0295#c0",
+    "kb-0249#c1",
+    "kb-0282#c0",
+    "kb-0297#c0",
+    "kb-0285#c0"
+   ]
+  },
+  "q-0311": {
+   "first_gold_rank": 11,
+   "recall@10": 0.0,
+   "top5": [
+    "kb-0022#c0",
+    "kb-0167#c0",
+    "kb-0070#c0",
+    "kb-0119#c0",
+    "kb-0203#c1"
+   ]
+  },
+  "q-0312": {
+   "first_gold_rank": 2,
+   "recall@10": 1.0,
+   "top5": [
+    "kb-0125#c0",
+    "kb-0106#c0",
+    "kb-0316#c0",
+    "kb-0301#c0",
+    "kb-0154#c0"
+   ]
+  },
+  "q-0315": {
+   "first_gold_rank": 1,
+   "recall@10": 1.0,
+   "top5": [
+    "kb-0002#c0",
+    "kb-0205#c5",
+    "kb-0202#c1",
+    "kb-0201#c2",
+    "kb-0021#c0"
+   ]
+  },
+  "q-0318": {
+   "first_gold_rank": 25,
+   "recall@10": 0.0,
+   "top5": [
+    "kb-0024#c1",
+    "kb-0069#c0",
+    "kb-0150#c0",
+    "kb-0041#c0",
+    "kb-0003#c0"
+   ]
+  },
+  "q-0319": {
+   "first_gold_rank": 56,
+   "recall@10": 0.0,
+   "top5": [
+    "kb-0030#c0",
+    "kb-0163#c0",
+    "kb-0031#c0",
+    "kb-0226#c3",
+    "kb-0084#c0"
+   ]
+  },
+  "q-0321": {
+   "first_gold_rank": 1,
+   "recall@10": 0.6667,
+   "top5": [
+    "kb-0019#c0",
+    "kb-0258#c0",
+    "kb-0034#c0",
+    "kb-0341#c0",
+    "kb-0041#c0"
+   ]
+  },
+  "q-0322": {
+   "first_gold_rank": 1,
+   "recall@10": 1.0,
+   "top5": [
+    "kb-0258#c0",
+    "kb-0189#c0",
+    "kb-0021#c0",
+    "kb-0085#c0",
+    "kb-0019#c0"
+   ]
+  },
+  "q-0325": {
+   "first_gold_rank": 5,
+   "recall@10": 1.0,
+   "top5": [
+    "kb-0141#c0",
+    "kb-0144#c0",
+    "kb-0252#c0",
+    "kb-0202#c6",
+    "kb-0034#c0"
+   ]
+  },
+  "q-0328": {
+   "first_gold_rank": 1,
+   "recall@10": 0.5,
+   "top5": [
+    "kb-0201#c7",
+    "kb-0202#c6",
+    "kb-0141#c0",
+    "kb-0223#c2",
+    "kb-0218#c2"
+   ]
+  },
+  "q-0329": {
+   "first_gold_rank": 32,
+   "recall@10": 0.0,
+   "top5": [
+    "kb-0070#c0",
+    "kb-0222#c0",
+    "kb-0223#c0",
+    "kb-0227#c0",
+    "kb-0224#c0"
+   ]
+  },
+  "q-0330": {
+   "first_gold_rank": 1,
+   "recall@10": 0.6667,
+   "top5": [
+    "kb-0036#c0",
+    "kb-0226#c0",
+    "kb-0333#c0",
+    "kb-0229#c0",
+    "kb-0064#c0"
+   ]
+  },
+  "q-0331": {
+   "first_gold_rank": 18,
+   "recall@10": 0.0,
+   "top5": [
+    "kb-0221#c3",
+    "kb-0095#c0",
+    "kb-0041#c0",
+    "kb-0230#c3",
+    "kb-0227#c3"
+   ]
+  },
+  "q-0332": {
+   "first_gold_rank": 2,
+   "recall@10": 0.3333,
+   "top5": [
+    "kb-0219#c0",
+    "kb-0037#c0",
+    "kb-0221#c3",
+    "kb-0222#c0",
+    "kb-0226#c0"
+   ]
+  },
+  "q-0333": {
+   "first_gold_rank": 4,
+   "recall@10": 0.6667,
+   "top5": [
+    "kb-0038#c0",
+    "kb-0207#c0",
+    "kb-0206#c0",
+    "kb-0037#c0",
+    "kb-0100#c0"
+   ]
+  },
+  "q-0343": {
+   "first_gold_rank": 1,
+   "recall@10": 0.6667,
+   "top5": [
+    "kb-0042#c0",
+    "kb-0184#c0",
+    "kb-0089#c0",
+    "kb-0072#c0",
+    "kb-0141#c0"
+   ]
+  },
+  "q-0344": {
+   "first_gold_rank": 2,
+   "recall@10": 0.6667,
+   "top5": [
+    "kb-0092#c0",
+    "kb-0071#c4",
+    "kb-0353#c0",
+    "kb-0163#c0",
+    "kb-0022#c0"
+   ]
+  },
+  "q-0345": {
+   "first_gold_rank": 1,
+   "recall@10": 0.6667,
+   "top5": [
+    "kb-0075#c0",
+    "kb-0078#c0",
+    "kb-0044#c0",
+    "kb-0093#c0",
+    "kb-0077#c0"
+   ]
+  },
+  "q-0346": {
+   "first_gold_rank": 1,
+   "recall@10": 1.0,
+   "top5": [
+    "kb-0075#c1",
+    "kb-0331#c0",
+    "kb-0268#c0",
+    "kb-0208#c1",
+    "kb-0021#c0"
+   ]
+  },
+  "q-0349": {
+   "first_gold_rank": 1,
+   "recall@10": 0.6667,
+   "top5": [
+    "kb-0099#c0",
+    "kb-0120#c0",
+    "kb-0101#c0",
+    "kb-0087#c0",
+    "kb-0102#c0"
+   ]
+  },
+  "q-0350": {
+   "first_gold_rank": 4,
+   "recall@10": 0.5,
+   "top5": [
+    "kb-0119#c0",
+    "kb-0307#c0",
+    "kb-0103#c0",
+    "kb-0108#c0",
+    "kb-0124#c0"
+   ]
+  },
+  "q-0351": {
+   "first_gold_rank": 1,
+   "recall@10": 0.6667,
+   "top5": [
+    "kb-0108#c0",
+    "kb-0103#c0",
+    "kb-0124#c0",
+    "kb-0207#c4",
+    "kb-0206#c4"
+   ]
+  },
+  "q-0353": {
+   "first_gold_rank": 2,
+   "recall@10": 1.0,
+   "top5": [
+    "kb-0105#c0",
+    "kb-0111#c0",
+    "kb-0113#c0",
+    "kb-0306#c0",
+    "kb-0130#c0"
+   ]
+  },
+  "q-0355": {
+   "first_gold_rank": 1,
+   "recall@10": 0.6667,
+   "top5": [
+    "kb-0103#c0",
+    "kb-0113#c0",
+    "kb-0097#c0",
+    "kb-0070#c0",
+    "kb-0104#c0"
+   ]
+  },
+  "q-0357": {
+   "first_gold_rank": 2,
+   "recall@10": 0.3333,
+   "top5": [
+    "kb-0244#c4",
+    "kb-0116#c0",
+    "kb-0089#c0",
+    "kb-0237#c4",
+    "kb-0332#c0"
+   ]
+  },
+  "q-0358": {
+   "first_gold_rank": 1,
+   "recall@10": 0.5,
+   "top5": [
+    "kb-0120#c0",
+    "kb-0276#c0",
+    "kb-0270#c0",
+    "kb-0102#c0",
+    "kb-0157#c0"
+   ]
+  },
+  "q-0360": {
+   "first_gold_rank": 2,
+   "recall@10": 0.6667,
+   "top5": [
+    "kb-0053#c0",
+    "kb-0055#c0",
+    "kb-0029#c0",
+    "kb-0138#c0",
+    "kb-0332#c0"
+   ]
+  },
+  "q-0362": {
+   "first_gold_rank": 1,
+   "recall@10": 1.0,
+   "top5": [
+    "kb-0161#c0",
+    "kb-0201#c10",
+    "kb-0202#c10",
+    "kb-0249#c1",
+    "kb-0253#c1"
+   ]
+  },
+  "q-0363": {
+   "first_gold_rank": 1,
+   "recall@10": 1.0,
+   "top5": [
+    "kb-0164#c0",
+    "kb-0030#c0",
+    "kb-0205#c4",
+    "kb-0020#c0",
+    "kb-0212#c0"
+   ]
+  },
+  "q-0367": {
+   "first_gold_rank": 1,
+   "recall@10": 1.0,
+   "top5": [
+    "kb-0181#c0",
+    "kb-0343#c0",
+    "kb-0124#c0",
+    "kb-0125#c0",
+    "kb-0014#c0"
+   ]
+  },
+  "q-0368": {
+   "first_gold_rank": 16,
+   "recall@10": 0.0,
+   "top5": [
+    "kb-0020#c0",
+    "kb-0021#c0",
+    "kb-0180#c0",
+    "kb-0189#c0",
+    "kb-0102#c0"
+   ]
+  },
+  "q-0369": {
+   "first_gold_rank": 1,
+   "recall@10": 1.0,
+   "top5": [
+    "kb-0035#c0",
+    "kb-0202#c6",
+    "kb-0031#c0",
+    "kb-0069#c0",
+    "kb-0275#c1"
+   ]
+  },
+  "q-0371": {
+   "first_gold_rank": 2,
+   "recall@10": 0.5,
+   "top5": [
+    "kb-0135#c0",
+    "kb-0059#c0",
+    "kb-0302#c0",
+    "kb-0068#c0",
+    "kb-0255#c0"
+   ]
+  },
+  "q-0372": {
+   "first_gold_rank": 9,
+   "recall@10": 0.3333,
+   "top5": [
+    "kb-0003#c0",
+    "kb-0004#c3",
+    "kb-0004#c2",
+    "kb-0018#c3",
+    "kb-0006#c0"
+   ]
+  },
+  "q-0373": {
+   "first_gold_rank": 3,
+   "recall@10": 1.0,
+   "top5": [
+    "kb-0107#c0",
+    "kb-0108#c0",
+    "kb-0109#c0",
+    "kb-0126#c0",
+    "kb-0275#c1"
+   ]
+  },
+  "q-0376": {
+   "first_gold_rank": 1,
+   "recall@10": 1.0,
+   "top5": [
+    "kb-0185#c0",
+    "kb-0201#c21",
+    "kb-0202#c21",
+    "kb-0309#c0",
+    "kb-0190#c0"
+   ]
+  },
+  "q-0377": {
+   "first_gold_rank": 1,
+   "recall@10": 1.0,
+   "top5": [
+    "kb-0117#c0",
+    "kb-0116#c0",
+    "kb-0317#c0",
+    "kb-0332#c0",
+    "kb-0138#c0"
+   ]
+  },
+  "q-0379": {
+   "first_gold_rank": 1,
+   "recall@10": 1.0,
+   "top5": [
+    "kb-0002#c0",
+    "kb-0205#c5",
+    "kb-0202#c1",
+    "kb-0021#c0",
+    "kb-0201#c2"
+   ]
+  },
+  "q-0384": {
+   "first_gold_rank": 4,
+   "recall@10": 0.6667,
+   "top5": [
+    "kb-0231#c0",
+    "kb-0232#c0",
+    "kb-0189#c0",
+    "kb-0036#c0",
+    "kb-0218#c3"
+   ]
+  },
+  "q-0385": {
+   "first_gold_rank": 1,
+   "recall@10": 0.6667,
+   "top5": [
+    "kb-0077#c0",
+    "kb-0099#c0",
+    "kb-0076#c0",
+    "kb-0084#c0",
+    "kb-0210#c0"
+   ]
+  },
+  "q-0387": {
+   "first_gold_rank": 2,
+   "recall@10": 0.5,
+   "top5": [
+    "kb-0141#c0",
+    "kb-0147#c0",
+    "kb-0068#c0",
+    "kb-0065#c0",
+    "kb-0333#c0"
+   ]
+  },
+  "q-0388": {
+   "first_gold_rank": 35,
+   "recall@10": 0.0,
+   "top5": [
+    "kb-0147#c0",
+    "kb-0130#c0",
+    "kb-0065#c0",
+    "kb-0109#c0",
+    "kb-0141#c0"
+   ]
+  },
+  "q-0390": {
+   "first_gold_rank": 6,
+   "recall@10": 1.0,
+   "top5": [
+    "kb-0255#c0",
+    "kb-0341#c0",
+    "kb-0250#c4",
+    "kb-0308#c1",
+    "kb-0248#c1"
+   ]
+  },
+  "q-0391": {
+   "first_gold_rank": 3,
+   "recall@10": 0.6667,
+   "top5": [
+    "kb-0055#c0",
+    "kb-0207#c0",
+    "kb-0206#c0",
+    "kb-0038#c0",
+    "kb-0143#c0"
+   ]
+  },
+  "q-0392": {
+   "first_gold_rank": 8,
+   "recall@10": 0.5,
+   "top5": [
+    "kb-0085#c0",
+    "kb-0041#c0",
+    "kb-0088#c0",
+    "kb-0189#c0",
+    "kb-0072#c0"
+   ]
+  },
+  "q-0394": {
+   "first_gold_rank": 3,
+   "recall@10": 0.5,
+   "top5": [
+    "kb-0040#c0",
+    "kb-0052#c0",
+    "kb-0039#c0",
+    "kb-0015#c0",
+    "kb-0007#c0"
+   ]
+  },
+  "q-0395": {
+   "first_gold_rank": 1,
+   "recall@10": 1.0,
+   "top5": [
+    "kb-0064#c0",
+    "kb-0139#c0",
+    "kb-0333#c0",
+    "kb-0037#c0",
+    "kb-0115#c0"
+   ]
+  },
+  "q-0397": {
+   "first_gold_rank": 1,
+   "recall@10": 0.3333,
+   "top5": [
+    "kb-0075#c0",
+    "kb-0044#c0",
+    "kb-0228#c3",
+    "kb-0223#c3",
+    "kb-0219#c3"
+   ]
+  },
+  "q-0399": {
+   "first_gold_rank": 1,
+   "recall@10": 0.3333,
+   "top5": [
+    "kb-0042#c0",
+    "kb-0102#c0",
+    "kb-0005#c0",
+    "kb-0052#c0",
+    "kb-0078#c0"
+   ]
+  },
+  "q-0402": {
+   "first_gold_rank": 1,
+   "recall@10": 1.0,
+   "top5": [
+    "kb-0216#c0",
+    "kb-0194#c0",
+    "kb-0147#c0",
+    "kb-0137#c0",
+    "kb-0103#c0"
+   ]
+  },
+  "q-0403": {
+   "first_gold_rank": 2,
+   "recall@10": 0.6667,
+   "top5": [
+    "kb-0078#c0",
+    "kb-0075#c0",
+    "kb-0044#c0",
+    "kb-0040#c0",
+    "kb-0205#c3"
+   ]
+  },
+  "q-0406": {
+   "first_gold_rank": 1,
+   "recall@10": 0.6667,
+   "top5": [
+    "kb-0095#c0",
+    "kb-0349#c1",
+    "kb-0201#c6",
+    "kb-0275#c1",
+    "kb-0202#c6"
+   ]
+  },
+  "q-0407": {
+   "first_gold_rank": 1,
+   "recall@10": 1.0,
+   "top5": [
+    "kb-0112#c0",
+    "kb-0148#c0",
+    "kb-0306#c0",
+    "kb-0203#c3",
+    "kb-0204#c3"
+   ]
+  }
+ }
+}
