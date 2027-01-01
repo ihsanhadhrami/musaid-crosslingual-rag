@@ -1,0 +1,42 @@
+{
+ "created": "2026-12-31T11:35:05+00:00",
+ "git": "e42854f",
+ "rows": [
+  {
+   "path": "english",
+   "concurrency": 1,
+   "n": 40,
+   "errors": 0,
+   "p50_ms": 884,
+   "p95_ms": 1118,
+   "requests_per_second": 1.09
+  },
+  {
+   "path": "arabic",
+   "concurrency": 1,
+   "n": 40,
+   "errors": 0,
+   "p50_ms": 1777,
+   "p95_ms": 2255,
+   "requests_per_second": 0.55
+  },
+  {
+   "path": "english",
+   "concurrency": 4,
+   "n": 40,
+   "errors": 0,
+   "p50_ms": 1075,
+   "p95_ms": 1536,
+   "requests_per_second": 3.5
+  },
+  {
+   "path": "arabic",
+   "concurrency": 4,
+   "n": 40,
+   "errors": 0,
+   "p50_ms": 1890,
+   "p95_ms": 2558,
+   "requests_per_second": 1.98
+  }
+ ]
+}
