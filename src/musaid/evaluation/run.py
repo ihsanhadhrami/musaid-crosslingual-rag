@@ -8,6 +8,7 @@ metrics (overall and by variety, type, gold source, parallel group) and per-quer
 """
 
 import argparse
+import gc
 import sys
 import time
 from pathlib import Path
@@ -281,6 +282,7 @@ def run_config(config: dict, queries, root: Path) -> tuple[dict, float, float, d
             {**config["base"], "k": config["k"]}, queries, root
         )
         texts, t = query_texts(config, queries, root)
+        gc.collect()  # free the base's encoders (2 GB each) before loading the reranker
         rr = CrossEncoderReranker(
             load_chunks(root),
             model_name=config["reranker"]["model"],

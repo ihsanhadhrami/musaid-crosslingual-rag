@@ -1,126 +1,150 @@
-# Retrieval results
+# Results
 
-**Dev split only.** The test set isn't locked yet (ADR-012), so no number here comes from test. Dev labels are still being verified and can shift slightly. Raw runs: `eval/results/<config>__dev.json`.
+How well does an English knowledge base answer Arabic questions, and which retrieval setup does it best? This page has the full tables. The short version is in the [README](../README.md), and decisions are in [DECISIONS.md](DECISIONS.md).
 
-Query varieties are English, MSA, Gulf, Egyptian and code-switched (ADR-013). Scored queries: 146 dev queries with gold chunks (answerable plus ambiguous). Metric is recall@10 unless stated. CPU latencies are from one laptop and vary by about ±40% between runs; compare them in orders of magnitude, not decimals.
+**How to read the numbers**
 
-## Phase 3 baselines (dev)
+- **Test** is 238 locked queries, 208 of them with gold passages. The configurations to run were chosen on dev and committed first (ADR-017). Each ran once.
+- **Dev** is 166 queries, 146 with gold passages. Everything was tuned here.
+- Recall@k is the share of a query's gold passages found in the top k. Many queries have several gold passages, so recall@5 can be below 1 even when the answer was found.
+- p-values come from a two-sided paired randomization test on recall@10, and aren't corrected for the number of comparisons.
+- **Who checked the labels:** Claude drafted the queries. A native Arabic speaker verified 50 of the 404 (30 in test), and Claude reviewed the other 354 (ADR-014). That second check isn't independent.
+- **The LLM judge isn't validated yet.** "Correct" and "faithful" below are provisional until a person has labelled the 90-reply calibration sheet.
 
-| | A: BM25, raw query | B: dense bge-m3, raw query |
+## Retrieval on test
+
+| Configuration | R@5 | R@10 | MRR@10 | English | MSA | Gulf | Egyptian | Code-sw. | ms/query | USD/1k |
+|---|---|---|---|---|---|---|---|---|---|---|
+| **Translate + glossary, bge-m3, metadata filter (#9b, production)** | **0.741** | **0.847** | 0.825 | 0.843 | 0.858 | 0.872 | 0.807 | 0.856 | 596 | 0.043 |
+| Fusion, reranked with the glossary translation, metadata filter (#9a) | *running* | | | | | | | | | |
+| Translate + glossary, bge-m3 (#8b) | 0.704 | 0.841 | 0.813 | 0.830 | 0.842 | 0.872 | 0.807 | 0.856 | 596 | 0.043 |
+| Translate, bge-m3 (#5a) | 0.694 | 0.827 | 0.803 | 0.830 | 0.846 | 0.833 | 0.767 | 0.856 | 418 | 0.028 |
+| Translate, hybrid BM25 + bge-m3 (#5) | 0.680 | 0.797 | 0.790 | 0.756 | 0.883 | 0.756 | 0.789 | 0.815 | 414 | 0.028 |
+| bge-m3 on the original question (#2) | 0.615 | 0.747 | 0.728 | 0.830 | 0.796 | 0.679 | 0.570 | 0.824 | 240 | 0 |
+| Translate, BM25 (#4) | 0.551 | 0.642 | 0.620 | 0.645 | 0.708 | 0.564 | 0.627 | 0.662 | 308 | 0.028 |
+| BM25 on the original question (#1) | 0.256 | 0.306 | 0.281 | 0.645 | 0.000 | 0.000 | 0.000 | 0.779 | 0 | 0 |
+
+Variety columns are recall@10 (English 54 queries, MSA 40, Gulf 39, Egyptian 38, code-switched 37). Latency is per query on a laptop CPU, averaged over every query including English, which skips translation. Cost is translation only.
+
+**The two comparisons fixed in advance:**
+
+| Recall@10, test | Difference | p |
 |---|---|---|
-| **Overall recall@10** | 0.243 | **0.789** |
-| MRR@10 | 0.228 | 0.721 |
-| nDCG@10 | 0.204 | 0.674 |
-| Query latency (CPU) | 0.1 ms | 176 ms |
+| Production against bge-m3 on the original question | +0.100 | < 0.001 |
+| Production against translate + bge-m3 (the previous production setup) | +0.020 | 0.025 |
 
-### By variety (recall@10)
+English passed its check: 0.843 against 0.830.
 
-| Variety | n | A: BM25 | B: bge-m3 |
+### The cross-lingual gap
+
+The same 24 questions written in every variety. The gap is English recall@5 minus the mean of the four Arabic varieties.
+
+| Recall@5 | English | MSA | Gulf | Egyptian | Code-sw. | Gap |
+|---|---|---|---|---|---|---|
+| bge-m3 on the original question | 0.694 | 0.569 | 0.556 | 0.444 | 0.632 | **14.4 points** |
+| Translate, bge-m3 | 0.694 | 0.681 | 0.660 | 0.611 | 0.646 | 4.5 points |
+| Production | 0.722 | 0.722 | 0.715 | 0.688 | 0.722 | **1.0 point** |
+
+### By question type (recall@10, test)
+
+| Type | n | bge-m3, original question | Production |
 |---|---|---|---|
-| English | 38 | 0.553 | 0.886 |
-| MSA | 32 | 0.031 | 0.786 |
-| Gulf | 30 | 0.000 | 0.672 |
-| Egyptian | 23 | 0.000 | 0.710 |
-| Code-switched | 23 | 0.587 | 0.862 |
+| procedural | 19 | 0.974 | 0.974 |
+| number-sensitive | 67 | 0.828 | 0.905 |
+| factual | 24 | 0.819 | 0.875 |
+| superseded trap | 11 | 0.758 | 0.849 |
+| policy and eligibility | 22 | 0.553 | 0.841 |
+| country-specific | 7 | 0.738 | 0.809 |
+| ambiguous | 20 | 0.675 | 0.800 |
+| multi-hop | 6 | 0.611 | 0.722 |
+| troubleshooting | 32 | 0.589 | 0.693 |
 
-Parallel subset only (same 16 intents in each variety, the fair comparison): bge-m3 scores MSA 0.865, code-switched 0.865, English 0.792, Egyptian 0.646, Gulf 0.521.
+Troubleshooting is the weakest type. It's also the one where BM25 helps: the translated hybrid reaches 0.865 there.
 
-### By query type (recall@10)
+## Answers on test
 
-| Type | n | A: BM25 | B: bge-m3 |
+Production retrieval, then `deepseek-flash` with the top 5 passages (prompt a3).
+
+| Metric | Target | Test | Dev |
 |---|---|---|---|
-| procedural | 12 | 0.167 | 1.000 |
-| ambiguous | 13 | 0.231 | 0.923 |
-| troubleshooting | 22 | 0.364 | 0.909 |
-| factual | 11 | 0.227 | 0.818 |
-| country_specific | 8 | 0.208 | 0.812 |
-| policy_eligibility | 13 | 0.256 | 0.744 |
-| number_sensitive | 56 | 0.238 | 0.694 |
-| **superseded_trap** | 10 | 0.167 | **0.667** |
-| multi_hop | 1 | 0.000 | 0.500 |
+| Critical facts present (numbers, fees, deadlines) | ≥ 0.95 | **0.922** (missed) | 0.928 |
+| Reply in the customer's language | ≥ 0.98 | 1.000 | 1.000 |
+| Escalates when the KB has no answer | ≥ 0.80 | 1.000 (30 of 30) | 0.800 (16 of 20) |
+| Asks which country when it matters | | 0.950 (19 of 20) | 1.000 (13 of 13) |
+| Escalates when it could have answered | | 0.011 | 0.008 |
+| Faithful (judge, provisional) | ≥ 0.90 | 0.989 | 1.000 |
+| Correct, over all answerable questions (judge, provisional) | | 0.936 | 0.932 |
 
-Gold source: bge-m3 0.779 on rewritten gold, 0.811 on draft gold (ADR-007 comparison).
+| Test | English | MSA | Gulf | Egyptian | Code-sw. |
+|---|---|---|---|---|---|
+| Critical facts present | 0.949 | 0.906 | 0.897 | 0.893 | 0.962 |
+| Correct (judge, provisional) | 0.957 | 0.917 | 0.886 | 0.917 | 1.000 |
 
-## What the baselines say
+**All 12 missed facts come from three questions**, each asked in several varieties:
 
-- **Weakest variety: Gulf.** On the parallel subset bge-m3 reaches 0.52 on Gulf and 0.65 on Egyptian, against 0.87 for MSA. Dialect costs a quarter to a third of recall for the same intent.
-- **Code-switched queries do as well as MSA** (0.87). The English words in them ("transfer", "dispute", "card") land close to the English chunks.
-- **Weakest types: number-sensitive (0.69) and superseded traps (0.67).** Old editions look just as relevant to an embedding model; ablation #9 (effective-date metadata) targets this.
-- **BM25 on the raw query is the floor the spec predicts:** zero for Gulf and Egyptian and 0.03 for MSA, because nothing in Arabic matches an English index. It only works on English and on the English words inside code-switched queries.
-- Multi-hop has one dev query, so its number means nothing on dev (ADR-012).
+- **New phone, can't send money (4).** The passage with the 24-hour limit isn't in the top 5, so the reply is vague. This is a retrieval failure.
+- **What do I need to verify my account? (4).** The reply explains where to tap but never says "Emirates ID". The question asks two things, and the second answer is incomplete.
+- **Is my VPN the problem? (4).** The Arabic replies do say to turn the VPN off. The checker looks for the English words, so these are false misses. The metric wasn't changed after seeing test. Without them it would be 0.948.
 
-## Phase 4 ablations (dev)
+Another 13 of the 167 facts can't be checked by rule (phrases that may be translated or reworded), and are left out of the 0.922.
 
-One variable changes per row. Recall@10 unless stated. Latency is per query, averaged over every dev query (English queries skip translation): CPU encoding and search, plus the translation API call where there is one. Cost is the translation API only.
+14 of the 173 replies to Arabic questions contain a currency code ("SAR", "AED", "EGP") instead of the Arabic currency name.
 
-| # | Configuration | Overall | English | MSA | Gulf | Egyptian | Code-sw. | ms/query | USD / 1k queries |
-|---|---|---|---|---|---|---|---|---|---|
-| 1 | BM25, raw query | 0.243 | 0.553 | 0.031 | 0.000 | 0.000 | 0.587 | 0.1 | 0 |
-| 2 | Dense bge-m3, raw query | **0.789** | **0.886** | **0.786** | **0.672** | **0.710** | **0.862** | 176 | 0 |
-| 3 | Dense multilingual-e5-large, raw query | 0.717 | 0.829 | 0.771 | 0.633 | 0.573 | 0.710 | 157 | 0 |
-| 4 | Translate → English (DeepSeek), then BM25 | 0.623 | 0.553 | 0.714 | 0.572 | 0.601 | 0.703 | 652 | 0.03–0.05 |
-| 5 | Translate → English, then hybrid BM25 + bge-m3 (RRF) | 0.828 | **0.903** | 0.807 | 0.756 | 0.804 | 0.848 | 765 | 0.03–0.05 |
-| 5a | *Diagnostic:* translate → English, then bge-m3 only | **0.873** | 0.886 | **0.812** | **0.883** | **0.884** | **0.913** | 767 | 0.03–0.05 |
-| 6 | Multi-query fusion: dense(original) + BM25(translated) + dense(translated), RRF | 0.836 | **0.908** | 0.823 | 0.772 | 0.790 | 0.862 | 1,005 | 0.03–0.05 |
-| 6a | #6 without the BM25 route | 0.844 | 0.886 | 0.818 | 0.856 | 0.790 | 0.848 | 904 | 0.03–0.05 |
-| 6b | #6 with BM25 at weight 0.5 (fixed, not tuned) | 0.871 | **0.908** | **0.854** | 0.828 | 0.877 | 0.884 | 958 | 0.03–0.05 |
+## Service
 
-### #3: a second multilingual embedding model
+`POST /ask` on a laptop CPU, 40 requests per row, no errors:
 
-`intfloat/multilingual-e5-large` (560M parameters, the same size class as bge-m3), with its trained `query: ` / `passage: ` prefixes and the same 512-token limit. Config `dense_e5_large_raw`.
-
-- **The model choice matters, and bge-m3 wins.** e5-large loses 0.07 recall@10 overall (paired randomization test on dev, p ≈ 0.003; 36 of 146 queries change). MRR@10 is 0.686 against 0.721.
-- **It doesn't lose evenly across varieties.** The biggest drops are code-switched (−0.15) and Egyptian (−0.14). MSA barely moves (−0.02). On the parallel subset, e5 is level on Gulf (0.542 against 0.521, inside noise) and loses 0.20 on Egyptian. So the two models disagree most on dialect and code-switching, not on MSA.
-- **Superseded traps get worse** (0.53 against 0.67), so e5 separates old and current editions even less well than bge-m3.
-- **Cost is a wash:** query latency is about the same on CPU, and both store one 1,024-dimensional vector per chunk.
-- **Decision:** bge-m3 stays the dense model for the remaining ablations (#5 onwards), as the spec planned.
-
-### #4: translate to English, then BM25
-
-Arabic-script queries (121 of 166 dev queries) are translated by `deepseek-flash` (DeepSeek V4.1 Flash, thinking off, temperature 0) with a plain prompt and no glossary; English queries pass through. Then the same BM25 index as #1. Config `bm25_translated`; every translation is in `eval/translations/deepseek-flash__v1.jsonl`.
-
-- **Translation fixes BM25 for Arabic, but it isn't enough.** Recall@10 goes from 0.243 to 0.623 overall, and from about 0 to 0.57–0.71 on the Arabic-script varieties. It's still well below direct dense bge-m3 (0.789): −0.17 overall and −0.11 on Arabic queries alone (paired randomization test, p ≈ 0.01).
-- **Unexpected: translated Arabic beats native English under BM25.** MSA queries translated to English score 0.714, against 0.553 for queries written in English. On the parallel subset, which compares the same intents, it's 0.573 against 0.469. The translator writes formal, KB-like English ("daily transfer limit", "maximum duration for this review"), while customers writing in English use casual words ("most I can transfer", "money back", "guy"). BM25 rewards the KB's vocabulary, so the English queries now look like the weakest link for lexical retrieval.
-- **Gulf is still the weakest** (0.375 on the parallel subset, against 0.573 for MSA). Most Gulf misses are BM25 vocabulary gaps, not translation errors: "I requested the card three weeks ago" doesn't share words with the card-delivery chunk.
-- **A few real translation errors**, both in dialect: لألوه (Levantine "for himself", in an Egyptian query) became the name "Alo", and Gulf كم تاخذ ("how long does it take") became "how much does it take". A glossary or few-shot prompt (#8) is the natural fix.
-- **Cost and latency:** 172 input and 19 output tokens per call on average. That's $0.027 per 1,000 queries at off-peak prices (this run), or about $0.054 at peak. The cost is negligible; the latency isn't: 894 ms per translated call on average (p95 1.3 s), or 652 ms averaged over all queries. That is 4× the whole dense pipeline, so translation has to earn its place by recall in the fusion configurations (#5, #6).
-
-### #5: translate, then hybrid (BM25 + dense)
-
-Both routes search the translated query (English queries pass through), and their top 100 are fused by Reciprocal Rank Fusion with k = 60 and equal weights. Config `hybrid_translated`. To tell the fusion's effect from the translation's, row 5a runs the dense route on its own (`dense_bge_m3_translated`). It reuses #4's cached translations, so neither run made an API call.
-
-| Recall@10 (dev) | 2: bge-m3, raw | 5a: bge-m3, translated | 5: hybrid, translated |
+| Path | Requests at once | p50 | p95 |
 |---|---|---|---|
-| Overall | 0.789 | **0.873** | 0.828 |
-| MRR@10 | 0.721 | **0.782** | 0.704 |
-| Parallel subset: English | 0.792 | 0.792 | 0.771 |
-| Parallel subset: MSA | **0.865** | 0.792 | 0.729 |
-| Parallel subset: Gulf | 0.521 | **0.833** | 0.719 |
-| Parallel subset: Egyptian | 0.646 | **0.833** | 0.719 |
-| Parallel subset: code-switched | 0.865 | **0.875** | 0.781 |
+| English | 1 | 0.9 s | 1.1 s |
+| Arabic | 1 | 1.8 s | 2.3 s |
+| English | 4 | 1.1 s | 1.5 s |
+| Arabic | 4 | 1.9 s | 2.6 s |
 
-- **Unexpected, and the biggest finding so far: translating first helps dense retrieval too.** The same bge-m3 index scores 0.873 on translated queries against 0.789 on the raw ones (+0.084, p ≈ 0.001; +0.11 on Arabic queries alone). The gain is almost all dialect: Gulf goes from 0.672 to 0.883 and Egyptian from 0.710 to 0.884, while MSA moves only from 0.786 to 0.812. On the parallel subset, Gulf rises from 0.52 to 0.83. bge-m3 maps MSA into English space well but dialect much less so, and the translator closes that gap: after translation, every variety sits between 0.79 and 0.88 on the parallel intents.
-- **Hybrid doesn't help after translation; it hurts.** Adding BM25 to the translated dense route lowers recall@10 from 0.873 to 0.828, and by 0.068 on Arabic queries (p ≈ 0.03). With equal weights, BM25's misses on Arabic-derived English push dense's correct hits out of the top 10. On English queries BM25 helps a little (0.886 → 0.903, not significant), the only place the lexical route earns its keep.
-- **The procedural drop (1.00 → 0.67) is one intent.** For pg-020 (headphones bought online, never arrived), BM25 ranks other chunks first, and fusion pushes dense's correct chunk out of the top 10 in all four Arabic versions. With 12 procedural dev queries, one intent is the whole drop.
-- **The hybrid is still better than no translation** (0.828 against 0.789 for raw dense, not significant: p ≈ 0.21), so the answer to "does hybrid help after translation?" is: compared with BM25 alone, a lot (0.623 → 0.828); compared with dense alone, no.
-- **Cost:** the same translation call as #4 ($0.03–0.05 per 1,000 queries, about 650 ms averaged over all queries). Fusion adds well under a millisecond.
-- **What this means for #6** (dense on the original + BM25 on the translation + dense on the translation, by RRF): the BM25 route is the weak one, so equal-weight fusion may land below 5a. #6 runs as the spec defines it; whether a run without BM25, or with BM25 weighted down, does better is worth a follow-up row.
+The target was p95 under 4 s on the Arabic path. Translation and answer cost about $0.29 per 1,000 questions together. All 22 prompt-injection cases pass.
 
-### #6: multi-query fusion
+## Ablations on dev
 
-Three routes, fused by RRF (k = 60): bge-m3 on the original query, BM25 on the translation, and bge-m3 on the translation. Config `multiquery_fusion`. Two follow-up rows test whether the BM25 route is the problem: 6a drops it (`multiquery_fusion_no_bm25`), and 6b keeps it at half weight (`multiquery_fusion_bm25_half`). The 0.5 was fixed before the run, not tuned on dev. All three reuse the cached translations.
+All 17 configurations on the corrected labels, ordered by recall@10. "p" is against #5a.
 
-| Dev | 5a: dense, translated | 6: fusion | 6a: no BM25 | 6b: BM25 × 0.5 |
-|---|---|---|---|---|
-| Recall@10 | **0.873** | 0.836 | 0.844 | 0.871 |
-| Recall@20 | 0.923 | 0.920 | 0.915 | **0.929** |
-| MRR@10 | **0.782** | 0.707 | 0.764 | 0.746 |
-| Arabic queries, recall@10 vs 5a | | −0.059 (p ≈ 0.04) | −0.040 (p ≈ 0.05) | −0.011 (p ≈ 0.59) |
-| Parallel subset: Gulf | **0.833** | 0.688 | 0.781 | 0.729 |
-| Parallel subset: Egyptian | **0.833** | 0.698 | 0.760 | 0.823 |
+| # | Configuration | R@5 | R@10 | MRR@10 | English | MSA | Gulf | Egyptian | Code-sw. | p | ms/query |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 9b | Translate + glossary, bge-m3, metadata filter | 0.759 | **0.861** | 0.841 | 0.847 | 0.818 | 0.872 | 0.884 | 0.906 | 0.012 | 720 |
+| 9a | Fusion, reranked with the glossary translation, metadata filter | **0.782** | 0.851 | **0.878** | 0.877 | 0.849 | 0.828 | 0.833 | 0.855 | 0.265 | 102,154 |
+| 8b | Translate + glossary, bge-m3 | 0.722 | 0.835 | 0.829 | 0.820 | 0.760 | 0.872 | 0.884 | 0.862 | 0.758 | 733 |
+| 8a | Fusion, reranked with the glossary translation | 0.770 | 0.833 | 0.868 | 0.851 | 0.828 | 0.817 | 0.812 | 0.855 | 0.928 | 94,420 |
+| 5a | Translate, bge-m3 | 0.726 | 0.831 | 0.822 | 0.820 | 0.760 | 0.850 | 0.862 | 0.891 | – | 761 |
+| 7a | Fusion, reranked with the translation | 0.774 | 0.830 | 0.857 | 0.851 | 0.828 | 0.800 | 0.812 | 0.855 | 0.909 | 55,232 |
+| 6b | Fusion, BM25 at half weight | 0.687 | 0.828 | 0.787 | 0.829 | 0.839 | 0.778 | 0.833 | 0.870 | 0.803 | 888 |
+| 9 | Fusion, reranked with the original question, glossary, metadata filter | 0.702 | 0.808 | 0.795 | 0.877 | 0.807 | 0.706 | 0.804 | 0.833 | 0.234 | 47,607 |
+| 6a | Fusion without BM25 | 0.694 | 0.802 | 0.804 | 0.820 | 0.786 | 0.806 | 0.754 | 0.841 | 0.058 | 880 |
+| 6 | Fusion: bge-m3 (original) + BM25 (translated) + bge-m3 (translated) | 0.688 | 0.800 | 0.745 | 0.860 | 0.807 | 0.728 | 0.746 | 0.841 | 0.153 | 882 |
+| 5 | Translate, hybrid BM25 + bge-m3 | 0.670 | 0.791 | 0.742 | 0.851 | 0.786 | 0.717 | 0.761 | 0.826 | 0.061 | 760 |
+| 7 | Fusion, reranked with the original question | 0.687 | 0.791 | 0.774 | 0.851 | 0.786 | 0.700 | 0.768 | 0.841 | 0.030 | 40,641 |
+| 8 | Fusion, reranked with the original question, glossary | 0.688 | 0.786 | 0.775 | 0.851 | 0.786 | 0.706 | 0.768 | 0.804 | 0.022 | 40,568 |
+| 2 | bge-m3, original question | 0.634 | 0.745 | 0.761 | 0.820 | 0.760 | 0.644 | 0.638 | 0.841 | < 0.001 | 220 |
+| 3 | multilingual-e5-large, original question | 0.544 | 0.665 | 0.724 | 0.781 | 0.698 | 0.578 | 0.514 | 0.696 | < 0.001 | 189 |
+| 4 | Translate, BM25 | 0.491 | 0.604 | 0.589 | 0.570 | 0.661 | 0.533 | 0.580 | 0.696 | < 0.001 | 652 |
+| 1 | BM25, original question | 0.193 | 0.241 | 0.253 | 0.570 | 0.016 | 0.000 | 0.000 | 0.565 | < 0.001 | 0 |
 
-- **Combining both routes doesn't beat the better route alone.** The spec's #6 (0.836) lands between raw dense (0.789; +0.047, p ≈ 0.09) and translated dense (0.873; −0.038, p ≈ 0.08), and is clearly below 5a on Arabic queries (−0.059, p ≈ 0.04). MRR drops too (0.707 against 0.782, p ≈ 0.01).
-- **BM25 isn't the only weak route.** Dropping it (6a) doesn't recover 5a, because dense on the *original* query is just as weak on dialect: it pulls Gulf on the parallel subset from 0.83 to 0.78. With RRF's equal weights, a route that is good on MSA but poor on dialect dilutes the route that is good on both.
-- **Half-weight BM25 (6b) ties 5a** (0.871 against 0.873) and has the best recall@20 (0.929), so it widens the candidate pool without hurting the top. It wins on MSA (0.854) and English (0.908) and loses on Gulf (0.828 against 0.883). That's one fixed weight on dev, not a tuned result.
-- **Lesson:** RRF only adds when the routes are about equally good. Here translation already fixed the dialect gap, so the other routes mostly add noise. Fusion is worth more as a source of *candidates* for the reranker (#7), where recall@20 matters more than ranks 1–10.
-- **Cost:** the same single translation call as #4. Retrieval does two dense encodes instead of one, adding about 100–250 ms on CPU; with translation that's roughly 0.9–1.0 s per query on this laptop.
+Reranker times were measured on a laptop CPU that was short of memory, so they say "too slow here", not how fast the model is on a GPU.
+
+## What was learned
+
+- **Translating first helps a strong multilingual model too.** bge-m3 is trained to match Arabic with English, yet translating the question first adds 0.080 recall@10 on test (p < 0.001). Most of it is dialect: Egyptian goes from 0.570 to 0.767 and Gulf from 0.679 to 0.833.
+- **Egyptian was the hardest variety, and still is.** It has the lowest recall@10 before (0.570) and after (0.807).
+- **Combining retrievers didn't help.** Without a reranker, every fusion landed at or below translated bge-m3 alone. Once translation has closed the gap, the weaker routes mostly add noise.
+- **Rerank with the translation, not with the original question.** On dev the same reranker scores 0.830 with the translated question and 0.791 with the original (p < 0.001). It puts better passages at the very top, but it isn't worth about 100 seconds per query on a CPU.
+- **The glossary's effect isn't established.** It adds 0.003 on dev (p = 0.76) and 0.014 on test (p = 0.15). The same author wrote the glossary and the queries, and 71% of the Arabic-script test queries contain a glossary form word for word, so even this may flatter it.
+- **The metadata filter is cheap and mostly lifts the top 5.** It drops superseded and wrong-country passages. On test, recall@5 goes from 0.704 to 0.741. Its recall@10 gain is clear on dev (+0.026, p = 0.004) but not on test (+0.006, p = 0.13).
+
+## Reproduce
+
+```bash
+uv sync --group dense
+uv run python -m musaid.evaluation.compare --split test --against dense_bge_m3_raw
+uv run python -m musaid.evaluation.compare --against dense_bge_m3_translated
+uv run python -m musaid.glossary.overlap
+```
+
+Every run is in `eval/results/`, replies are in `eval/answers/` and translations are in `eval/translations/`. Scoring again needs no API key.

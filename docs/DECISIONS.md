@@ -349,6 +349,7 @@ The same inspection found three content problems, fixed in the articles: a repea
 - **Test confirms the choice; it doesn't remake it.** The two main comparisons are #9b against `dense_bge_m3_raw` and #9b against 5a, on recall@10 with the paired randomization test. All other p-values are exploratory and uncorrected.
 - **English check:** if #9b's English recall@10 on test is more than 0.02 below `dense_bge_m3_raw`, it doesn't go to production without a new ADR.
 - Each configuration runs once. A run is repeated only if it crashes or a bug is found, and that is reported.
+- **Reported:** the #9a test run was started three times. The first stopped when the laptop went to sleep, before any score was saved. The second was stopped after two queries to free memory it was wasting. No test metric existed or was looked at, and the third run reuses the second's saved scores.
 
 **Glossary overlap, measured first** (`python -m musaid.glossary.overlap`): the same author drafted the queries and the glossary, and it shows. 81% of the Arabic-script dev queries and 71% of the test ones contain a glossary form word for word; 36% and 29% contain a form of two or more words. On dev the glossary prompt alone gives no measurable gain in either group (#8b against 5a: +0.009 with overlap, p = 0.52; −0.017 without, n = 20, p = 1.00). Any glossary gain on test has to be read with this overlap in mind.
 
